@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png?v=2">
+    <link rel="manifest" href="/favicon/site.webmanifest?v=2">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Writings | Jacob Ioffe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-brown': '#a8684c',
+                        'muted-red': '#9e6355',
+                        'deep-red': '#9b3823',
+                        'dark-red': '#8c3c23',
+                        'golden': '#f4c16c',
+                        'bg-cream': '#e4e4d5',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans w-11/12 md:w-3/5 mx-auto my-2 md:my-20 bg-bg-cream">
+    <main class="grid grid-cols-[1fr_auto_1fr] grid-rows-[auto_1fr_auto] gap-8 min-h-[80vh]">
+        <!-- Header with home navigation -->
+        <div class="col-start-1 row-start-1 sticky top-8">
+            <h1 class="text-2xl text-warm-brown mb-8">
+                <a href="../" class="hover:text-golden transition-colors">/ jacob ioffe 🚠</a>
+            </h1>
+        </div>
+
+        <!-- Blog Posts Container -->
+        <div class="col-start-1 row-start-2 max-w-xs">
+            <ul class="list-none p-0">
+                <li class="font-bold my-6">
+                    <a href="./posts/first-post.html" 
+                       class="text-xl font-bold p-1 text-deep-red hover:text-golden hover:scale-105 hover:-rotate-2 transition-all duration-300 ease-in-out inline-block">
+                        The Art of Building Static Sites
+                    </a>
+                    <p class="text-sm text-muted-red mt-1">June 15, 2024</p>
+                </li>
+                <!-- <li class="font-bold my-6">
+                    <a href="./posts/second-post.html" 
+                       class="text-xl font-bold p-1 text-deep-red hover:text-golden hover:scale-105 hover:-rotate-2 transition-all duration-300 ease-in-out inline-block">
+                        Thoughts on Modern Web Design
+                    </a>
+                    <p class="text-sm text-muted-red mt-1">June 10, 2024</p>
+                </li>
+                <li class="font-bold my-6">
+                    <a href="./posts/third-post.html" 
+                       class="text-xl font-bold p-1 text-deep-red hover:text-golden hover:scale-105 hover:-rotate-2 transition-all duration-300 ease-in-out inline-block">
+                        The Future of AI in Healthcare
+                    </a>
+                    <p class="text-sm text-muted-red mt-1">June 5, 2024</p>
+                </li> -->
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div class="col-start-1 row-start-3 mb-4">
+            <p class="text-sm text-dark-red whitespace-nowrap">
+                * Its like coffee with a y
+            </p>
+        </div>
+    </main>
+</body>
+</html> 

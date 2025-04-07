@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/favicon/site.webmanifest">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Art of Building Static Sites | Jacob Ioffe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-brown': '#a8684c',
+                        'muted-red': '#9e6355',
+                        'deep-red': '#9b3823',
+                        'dark-red': '#8c3c23',
+                        'golden': '#f4c16c',
+                        'bg-cream': '#e4e4d5',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans w-11/12 md:w-3/5 mx-auto my-2 md:my-20 bg-bg-cream">
+    <main class="grid grid-cols-[1fr_auto_1fr] grid-rows-[auto_1fr_auto] gap-8 min-h-[80vh]">
+        <!-- Header with home navigation -->
+        <div class="col-start-1 row-start-1 sticky top-8">
+            <nav class="text-2xl text-warm-brown mb-8">
+                <a href="../../" class="hover:text-golden transition-colors">/ jacob ioffe</a>
+                <a href="../writings.html" class="hover:text-golden transition-colors"> / writings</a>
+                <!-- <span> 🚠</span> -->
+            </nav>
+            <div class="mt-8">
+                <h2 class="text-xl text-deep-red mb-4">The Art of Building Static Sites</h2>
+                <p class="text-sm text-muted-red">April 6, 2025</p>
+            </div>
+        </div>
+
+        <!-- Blog Content -->
+        <article class="col-start-3 row-start-2 text-deep-red text-lg max-w-prose">
+            <p class="mb-6">
+                Modern web development has evolved into an overwhelming chain of interconnected services, frameworks, and configurations. While this sophistication enables powerful applications with fast iteration and rich UX, the reality is that even simple projects now require orchestrating numerous components each with its own learning curve or documentation set to read and manage.
+            </p>
+            
+            <p class="mb-6">
+                Yet there's an elegant simplicity in static websites that continues to captivate. This site draws inspiration from the meticulous symmetry and secondary colors of Wes Anderson's "The Grand Budapest Hotel," the layouts of Jen Simmons, and the designs and teachings of Ludwig Schubert. It also respects the <a href="http://motherfuckingwebsite.com" class="text-warm-brown hover:text-deep-red transition-colors">motherfuckingwebsite.com</a>, which calls out web bloat and over-design.
+            </p>
+            
+            <p class="mb-6">
+                In embracing a static approach, we return to the web's fundamental purpose: sharing content and ideas through accessible design. While modern web applications serve their purpose, there's something beautiful about a website that loads instantly, works everywhere, and focuses purely on its message.
+            </p>
+        </article>
+
+        <!-- Footer -->
+        <div class="col-start-1 row-start-3 mb-4">
+            <p class="text-sm text-dark-red whitespace-nowrap">
+                * Its like coffee with a y
+            </p>
+        </div>
+    </main>
+</body>
+</html> 

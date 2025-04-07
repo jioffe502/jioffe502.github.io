@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png?v=2">
+    <link rel="manifest" href="/favicon/site.webmanifest?v=2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tovah Gallery - Jacob Ioffe</title>
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Tovah Gallery - Jacob Ioffe">
+    <meta property="og:description" content="A gallery of photos featuring my puppy Tovah">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jioffe502.github.io/cs5356-hw3/gallery/gallery.html">
+    <meta property="og:image" content="https://jioffe502.github.io/cs5356-hw3/tovah.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-brown': '#a8684c',
+                        'muted-red': '#9e6355',
+                        'deep-red': '#9b3823',
+                        'dark-red': '#8c3c23',
+                        'golden': '#f4c16c',
+                        'bg-cream': '#e4e4d5',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {box-sizing: border-box;}
+        
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        
+        .gallery {
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: 50vw;
+            grid-auto-flow: dense;
+            grid-gap: 15px;
+        }
+        
+        @media (min-width: 640px) {
+            .gallery {
+                grid-template-columns: repeat(3, 1fr);
+                grid-auto-rows: 33vw;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(4, 1fr);
+                grid-auto-rows: 25vw;
+            }
+        }
+        
+        .gallery-item {
+            height: 100%;
+            list-style-type: none;
+        }
+        
+        .highlight-box {
+            grid-row: span 2;
+            grid-column: span 2;
+        }
+        
+        .highlight-tall {
+            grid-row: span 2;
+            grid-column: span 2;
+        }
+        
+        .highlight-wide {
+            grid-column: span 2;
+        }
+        
+        .gallery-img {
+            display: block;
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="font-sans w-11/12 md:w-3/5 mx-auto my-2 md:my-20 bg-bg-cream">
+    <main class="grid grid-cols-[1fr_auto_1fr] grid-rows-[auto_1fr_auto] gap-8 min-h-[80vh]">
+        <!-- Header with home navigation -->
+        <div class="col-start-1 row-start-1 sticky top-8">
+            <h1 class="text-2xl text-warm-brown mb-8">
+                <a href="../" class="hover:text-golden transition-colors">/ jacob ioffe 🚠</a>
+            </h1>
+        </div>
+
+        <!-- Gallery Content -->
+        <div class="col-start-1 col-span-3 row-start-2">
+            <ul class="gallery">
+                <!-- Featured photos at top -->
+                <li class="gallery-item highlight-box">
+                    <img src="static_gallery2/IMG_0001.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item highlight-wide">
+                    <img src="static_gallery2/IMG_7840.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item highlight-wide">
+                    <img src="static_gallery2/IMG_2917.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item highlight-wide">
+                    <img src="static_gallery2/IMG_3754.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <!-- Regular grid items with highlights throughout -->
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_3745.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_3708.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item highlight-tall">
+                    <img src="static_gallery2/IMG_3632.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_3625.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_0710.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_3264.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_2723.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_2717.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_2971.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_1594.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_9247.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_8946.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_0004.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_8882.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_8871.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_8818.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_6999.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_7390.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_3643.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item highlight-tall">
+                    <img src="static_gallery2/IMG_7180.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_7178.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_6529.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_5818.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_5721.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_5718.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_0297.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_5085.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_5039.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_4873.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item highlight-wide">
+                    <img src="static_gallery2/IMG_8692.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item highlight-box">
+                    <img src="static_gallery2/IMG_8497.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_1167.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_1156.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_1141.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_6554.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item highlight-tall">
+                    <img src="static_gallery2/IMG_0820.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_0813.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_4326.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item highlight-wide">
+                    <img src="static_gallery2/IMG_0242.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_9895.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item highlight-box">
+                    <img src="static_gallery2/IMG_3785.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item highlight-wide">
+                    <img src="static_gallery2/IMG_8649.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_8165.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_8282.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item highlight-box">
+                    <img src="static_gallery2/IMG_7191.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_6895.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_6815.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_6810.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_6814.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_2684.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item">
+                    <img src="static_gallery2/IMG_5889.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+                <li class="gallery-item highlight-wide">
+                    <img src="static_gallery2/IMG_5822.jpeg" alt="Tovah" class="gallery-img" />
+                </li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div class="col-start-1 row-start-3 mb-4">
+            <p class="text-sm text-dark-red whitespace-nowrap">
+                * Its like coffee with a y
+            </p>
+        </div>
+    </main>
+    
+    <!-- GoatCounter analytics -->
+    <script data-goatcounter="https://ioffe.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

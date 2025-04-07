@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png?v=2">
+    <link rel="manifest" href="/favicon/site.webmanifest?v=2">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Jacob Ioffe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-brown': '#a8684c',
+                        'muted-red': '#9e6355',
+                        'deep-red': '#9b3823',
+                        'dark-red': '#8c3c23',
+                        'golden': '#f4c16c',
+                        'bg-cream': '#e4e4d5',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans w-11/12 md:w-3/5 mx-auto my-2 md:my-20 bg-bg-cream">
+    <main class="grid grid-cols-[1fr_auto_1fr] grid-rows-[auto_1fr_auto] gap-8 min-h-[80vh]">
+        <!-- Header with home navigation -->
+        <div class="col-start-1 row-start-1 sticky top-8">
+            <h1 class="text-2xl text-warm-brown mb-8">
+                <a href="../" class="hover:text-golden transition-colors">/ jacob ioffe 🚠</a>
+            </h1>
+        </div>
+
+        <!-- Projects Container -->
+        <div class="col-start-1 col-span-3 row-start-2 flex flex-col gap-24">
+            <!-- Project 1: Left card, Right text -->
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <!-- Project Card -->
+                <a href="../static/pdf/cs5785_TermPaper_ji97_Final.pdf" class="md:w-1/2 group">
+                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
+                        <div class="relative">
+                            <h3 class="text-2xl font-bold text-deep-red mb-4">Deep Embedded Clustering Analysis of Depression's Proteomic Architecture                            <div class="mb-4">
+                                <img src="../static/img/wcm.png" alt="Project preview" class="w-full h-48 object-cover rounded-md">
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">ML</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Computational Biology</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Python</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">UK Biobank</span>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+                <!-- Project Description -->
+                <div class="md:w-1/2 text-deep-red text-lg">
+                    <p>
+                        A deep learning system for analyzing depression's proteomic architecture using UK Biobank data (53,000+ participants, 2,900 proteins). Implements Improved Deep Embedded Clustering with a symmetric autoencoder (d-500-500-2000-16 architecture) to investigate biological subtypes. Key findings demonstrate continuous rather than categorical protein expression patterns, with robust demographic signal detection and validation across multiple clustering approaches (PCA+k-means, UMAP+HDBSCAN). <b>Research done with Weill Cornell Medicine under Dr. Logan Grosenick, Dr. Connor Liston, and Elias Scheer.</b>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Project 2: Right card, Left text (reversed) -->
+            <div class="flex flex-col md:flex-row-reverse gap-12 items-center">
+                <!-- Project Card -->
+                <a href="https://trywaypoint.co" class="md:w-1/2 group">
+                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
+                        <div class="relative">
+                            <h3 class="text-2xl font-bold text-deep-red mb-4">Waypoint.</h3>
+                            <div class="mb-4">
+                                <img src="../static/img/waypoint-bg copy.png" alt="Project preview" class="w-full h-48 object-cover rounded-md">
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Technial Co-Founder</span>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+                <!-- Project Description -->
+                <div class="md:w-1/2 text-deep-red text-lg">
+                    <p>
+                        An AI-powered research compliance automation system that streamlines the intake and routing of institutional review requests. The platform uses specialized agents to evaluate and process different types of compliance documents (IRB protocols, data use agreements, BAAs), automatically determining appropriate workflows and institutional requirements. Features include document classification, requirement extraction, and intelligent routing to relevant compliance offices, with custom CRM integration for tracking request status and maintaining audit trails.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Project 3: Left card, Right text -->
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <!-- Project Card -->
+                <a href="../static/pdf/ECE6950_TermPaper_ji97_final.pdf" class="md:w-1/2 group">
+                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
+                        <div class="relative">
+                            <h3 class="text-2xl font-bold text-deep-red mb-4">Optimizing LLM Inference Through CPU-GPU Hybrid Execution<div class="mb-4">
+                                <img src="../static/img/cpugpu3.png" alt="Project preview" class="w-full h-48 object-cover rounded-md">
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Deep Learning</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">ML Systems</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Python</span>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+                <!-- Project Description -->
+                <div class="md:w-1/2 text-deep-red text-lg">
+                    <p>
+                        A hybrid CPU-GPU execution system for enabling ultra-long context LLM inference on consumer hardware. Built for the LLaMA 3.2 1B model, the system intelligently offloads decoding to CPU while maintaining GPU-accelerated prefill, achieving one-third of GPU-only throughput while doubling or quadrupling maximum context length. Features dynamic Key-Value cache management and quantization optimizations for memory-constrained environments.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Project 4: Right card, Left text (reversed) -->
+            <div class="flex flex-col md:flex-row-reverse gap-12 items-center">
+                <!-- Project Card -->
+                <a href="" class="md:w-1/2 group">
+                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
+                        <div class="relative">
+                            <h3 class="text-2xl font-bold text-deep-red mb-4">Sustainably Advancing Health AI</h3>
+                            <div class="mb-4">
+                                <img src="../static/img/stanfordmed.png" alt="Project preview" class="w-full h-48 object-contain rounded-md">
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Sustainable Computing</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">LLM Inference</span>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+                <!-- Project Description -->
+                <div class="md:w-1/2 text-deep-red text-lg">
+                    <p> Exploring how implementation of LLMs impacts energy, sustainability, and cost in the Stanford Medical System.</p>
+                </div>
+            </div>
+
+            <!-- Project 5: Left card, Right text -->
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <!-- Project Card -->
+                <a href="https://www.figma.com/proto/VRRcborec02ikxnv41YJCJ/BlueTape-Pitch?node-id=1-2&p=f&t=tRTMgRJ30YW2UeMB-1&scaling=contain&content-scaling=fixed&page-id=0%3A1" class="md:w-1/2 group">
+                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
+                        <div class="relative">
+                            <h3 class="text-2xl font-bold text-deep-red mb-4">BlueTape<div class="mb-4">
+                                <img src="../static/img/blue-tape.png" alt="Project preview" class="w-full h-48 object-cover rounded-md">
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">AgTech</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Product Design</span>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+                <!-- Project Description -->
+                <div class="md:w-1/2 text-deep-red text-lg">
+                    <p>
+                        BlueTape is a real-time, chemical-specific monitoring platform bringing awareness to chemical drift that occurs. Currently piloting with BlueWhite. <b>First place winner of MindState Ideation Competition.</b>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Project 6: Right card, Left text (reversed) -->
+            <div class="flex flex-col md:flex-row-reverse gap-12 items-center">
+                <!-- Project Card -->
+                <a href="" class="md:w-1/2 group">
+                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
+                        <div class="relative">
+                            <h3 class="text-2xl font-bold text-deep-red mb-4">Molecular Dynamics Profiling at J&J Innovative Medicine</h3>
+                            <div class="mb-4">
+                                <img src="../static/img/jnj.png" alt="Project preview" class="w-full h-48 object-cover rounded-md">
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">NVIDIA Gromacs</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Drug Discovery</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Linux</span>
+
+                            </div>
+                        </div>
+                    </article>
+                </a>
+                <!-- Project Description -->
+                <div class="md:w-1/2 text-deep-red text-lg">
+                    <p> 
+                        A benchmarking and optimization framework for GROMACS molecular dynamics simulations using NVIDIA MPS. The system enables efficient GPU sharing across multiple simulation instances through intelligent resource allocation and workload scheduling. Achieved 30% throughput improvement for molecular simulations ranging from 6k to 12M atoms, with automated performance profiling and cost optimization for drug discovery pipelines.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Project 7: Left card, Right text -->
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <!-- Project Card -->
+                <a href="" class="md:w-1/2 group">
+                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
+                        <div class="relative">
+                            <h3 class="text-2xl font-bold text-deep-red mb-4">DNN Primitives<div class="mb-4">
+                                <img src="../static/img/tvm.png" alt="Project preview" class="w-full h-48 object-contain rounded-md">
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">TVM</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Deep Learning</span>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+                <!-- Project Description -->
+                <div class="md:w-1/2 text-deep-red text-lg">
+                    <p>
+                        A TVM-based implementation of fundamental deep learning primitives (1D Conv, GEMM, 2D Depthwise) with hardware-specific optimizations. Achieved 220% speedup over baseline TVM implementation for CPU Conv and 40% improvement for GPU Conv/GEMM through systematic application of tiling, vectorization, and memory hierarchy optimizations. Features hardware-aware scheduling strategies with automated parameter tuning for cache sizes, SIMD capabilities, and thread block configurations.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Project 8: Right card, Left text (reversed) -->
+            <div class="flex flex-col md:flex-row-reverse gap-12 items-center">
+                <!-- Project Card -->
+                <a href="" class="md:w-1/2 group">
+                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
+                        <div class="relative">
+                            <h3 class="text-2xl font-bold text-deep-red mb-4">TinyConv</h3>
+                            <div class="mb-4">
+                                <img src="../static/img/tinyconv3.png" alt="Project preview" class="w-full h-48 object-cover rounded-md">
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">NVIDIA Gromacs</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Drug Discovery</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Linux</span>
+
+                            </div>
+                        </div>
+                    </article>
+                </a>
+                <!-- Project Description -->
+                <div class="md:w-1/2 text-deep-red text-lg">
+                    <p> 
+                        A hardware-optimized speech recognition model for resource-constrained devices, implementing structured pruning and quantization-aware training. Achieved 75% parameter reduction and 18% runtime improvement while maintaining 85% accuracy. Key features include channel-aligned structured pruning for predictable memory access, minifloat quantization with custom exponent/mantissa configurations, and a comprehensive hardware-in-the-loop validation pipeline for Arduino deployment.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Project 9: Left card, Right text -->
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <!-- Project Card -->
+                <a href="../static/pdf/Group_4_MLinHealthProjectFinalReport.pdf" class="md:w-1/2 group">
+                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
+                        <div class="relative">
+                            <h3 class="text-2xl font-bold text-deep-red mb-4">Heart Murmur Detection<div class="mb-4">
+                                <img src="../static/img/Screenshot 2025-04-06 at 11.35.58 PM.png" alt="Project preview" class="w-full h-48 object-contain rounded-md">
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Python</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Machine Learning</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Signal Processing</span>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+                <!-- Project Description -->
+                <div class="md:w-1/2 text-deep-red text-lg">
+                    <p>
+                        A machine learning system for detecting heart murmurs in phonocardiogram recordings, optimized for resource-constrained healthcare settings. Built on the CirCor DigiScope dataset (5230 recordings), the system uses careful signal processing and traditional ML models to achieve 86.67% recall with 96.03% precision. Key features include location-specific models (PV, AV, TV, MV), MFCC-based feature extraction, and recall-optimized classification thresholds. Deployed as a Streamlit application with SHAP value explanations for clinical interpretability.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Project 10: Right card, Left text (reversed) -->
+            <div class="flex flex-col md:flex-row-reverse gap-12 items-center">
+                <!-- Project Card -->
+                <a href="https://minitorch.github.io" class="md:w-1/2 group">
+                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
+                        <div class="relative">
+                            <h3 class="text-2xl font-bold text-deep-red mb-4">Minitorch</h3>
+                            <div class="mb-4">
+                                <img src="../static/img/minitorch.png" alt="Project preview" class="w-full h-48 object-cover rounded-md">
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">PyTorch</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Numpy</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Python</span>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+                <!-- Project Description -->
+                <div class="md:w-1/2 text-deep-red text-lg">
+                    <p> MiniTorch is a diy teaching library for machine learning engineers who wish to learn about the internal concepts underlying deep learning systems. It is a pure Python re-implementation of the Torch API designed to be simple, easy-to-read, tested, and incremental.</p>
+                </div>
+            </div>
+
+            <!-- Project 11: Left card, Right text -->
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <!-- Project Card -->
+                <a href="https://devpost.com/software/journal-ai?_gl=1*17tk4n4*_gcl_au*MTA0MTQ0MzcxOC4xNzQzOTk2Njcz*_ga*MTg2OTA5NzYwNC4xNzQzOTk2Njcz*_ga_0YHJK3Y10M*MTc0Mzk5NjY3My4xLjEuMTc0Mzk5NjY5NS4wLjAuMA.." class="md:w-1/2 group">
+                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
+                        <div class="relative">
+                            <h3 class="text-2xl font-bold text-deep-red mb-4">JournalAI<div class="mb-4">
+                                <img src="../static/img/llamahack.png" alt="Project preview" class="w-full h-48 object-cover rounded-md">
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Python</span>
+                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">RAG</span>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+                <!-- Project Description -->
+                <div class="md:w-1/2 text-deep-red text-lg">
+                    <p>
+                        JournalAI was a Hackathon project that won 1st place at (<a href="http://llamahack.com" class="text-warm-brown hover:text-deep-red transition-colors">LlamaHack</a>, a 100 person Cornell-Tech Hackathon open to all Ivy League students.
+                    </p>
+                </div>
+            </div>
+
+            <!-- end projects -->
+        </div>
+
+        
+
+        <!-- Footer -->
+        <div class="col-start-1 row-start-3 mb-4">
+            <p class="text-sm text-dark-red whitespace-nowrap">
+                * Its like coffee with a y
+            </p>
+        </div>
+    </main>
+</body>
+</html> 
