@@ -53,18 +53,20 @@
     <main class="grid grid-cols-[1fr_auto_1fr] md:grid-cols-[1fr_auto_1fr] grid-rows-[auto_1fr_auto] gap-8 min-h-[80vh]">
         <!-- Header with home navigation -->
         <div class="col-start-1 md:col-start-1 row-start-1 sticky top-0 z-10">
-            <nav class="text-2xl text-warm-brown mb-8 header-fade pt-8">
-                <a href="../../" class="hover:text-golden transition-colors">/ jacob ioffe</a>
-                <a href="../writings.html" class="hover:text-golden transition-colors"> / writings</a>
-            </nav>
-            <div class="mt-8 header-fade">
-                <h2 class="text-xl text-deep-red mb-4">The Art of Building Static Sites</h2>
-                <p class="text-sm text-muted-red">April 6, 2025</p>
+            <div class="header-fade">
+                <nav class="text-2xl text-warm-brown mb-8 pt-8">
+                    <a href="../../" class="hover:text-golden transition-colors">/ jacob ioffe</a>
+                    <a href="../writings.html" class="hover:text-golden transition-colors"> / writings</a>
+                </nav>
+                <div class="mt-8">
+                    <h2 class="text-xl text-deep-red mb-4">The Art of Building Static Sites</h2>
+                    <p class="text-sm text-muted-red">April 6, 2025</p>
+                </div>
             </div>
         </div>
 
         <!-- Blog Content -->
-        <article class="col-start-1 md:col-start-3 col-span-3 md:col-span-1 row-start-2 text-deep-red text-lg max-w-prose mx-auto md:mx-0">
+        <article class="col-start-1 md:col-start-3 col-span-3 md:col-span-1 row-start-2 text-deep-red text-lg max-w-prose mx-auto md:mx-0 pt-8">
             <p class="mb-6">
                 Modern web development has evolved into an overwhelming chain of interconnected services, frameworks, and configurations. While this sophistication enables powerful applications with fast iteration and rich UX, the reality is that even simple projects now require orchestrating numerous components each with its own learning curve or documentation set to read and manage.
             </p>
