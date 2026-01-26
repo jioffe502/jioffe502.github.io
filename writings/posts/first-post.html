@@ -9,7 +9,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Art of Building Static Sites | Jacob Ioffe</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="/css/style.css">
     <script>
         tailwind.config = {
             theme: {
@@ -50,9 +49,9 @@
     </style>
 </head>
 <body class="font-sans w-11/12 md:w-3/5 mx-auto my-2 md:my-20 bg-bg-cream">
-    <main class="grid grid-cols-[1fr_auto_1fr] md:grid-cols-[1fr_auto_1fr] grid-rows-[auto_1fr_auto] gap-8 min-h-[80vh]">
+    <main class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] md:grid-rows-[auto_1fr_auto] gap-8 min-h-[80vh]">
         <!-- Header with home navigation -->
-        <div class="col-start-1 md:col-start-1 row-start-1 sticky top-0 z-10">
+        <div class="md:col-start-1 md:row-start-1 md:sticky md:top-0 z-10">
             <div class="header-fade">
                 <nav class="text-2xl text-warm-brown mb-8 pt-8">
                     <a href="../../" class="hover:text-golden transition-colors">/ jacob ioffe</a>
@@ -65,8 +64,8 @@
             </div>
         </div>
 
-        <!-- Blog Content -->
-        <article class="col-start-1 md:col-start-3 col-span-3 md:col-span-1 row-start-2 text-deep-red text-lg max-w-prose mx-auto md:mx-0 pt-8">
+        <!-- Blog Content (full width on mobile, offset on desktop) -->
+        <article class="md:col-start-3 md:row-start-2 text-deep-red text-lg max-w-prose mx-auto md:mx-0 pt-8">
             <p class="mb-6">
                 Modern web development has evolved into an overwhelming chain of interconnected services, frameworks, and configurations. While this sophistication enables powerful applications with fast iteration and rich UX, the reality is that even simple projects now require orchestrating numerous components each with its own learning curve or documentation set to read and manage.
             </p>
@@ -81,7 +80,7 @@
         </article>
 
         <!-- Footer -->
-        <div class="col-start-1 row-start-3 mb-4">
+        <div class="md:col-start-1 md:row-start-3 mb-4 mt-8 md:mt-0">
             <p class="text-sm text-dark-red whitespace-nowrap">
                 * Its like coffee with a y
             </p>
