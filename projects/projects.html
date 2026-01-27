@@ -106,9 +106,6 @@
         .project-breadcrumb .projects-link:hover {
             color: #f4c16c;
         }
-        .project-breadcrumb .project-name {
-            color: #f4c16c;
-        }
         
         /* Focus mode layout - split screen takeover */
         main.focus-mode {
@@ -146,7 +143,7 @@
             grid-row: 2 / 4;
             position: static;
             margin-top: 8rem;
-            max-width: none;
+            max-width: 65ch;
             animation: slideIn 0.4s ease 0.1s both;
         }
         @keyframes slideIn {
@@ -230,7 +227,7 @@
         <!-- Header with home navigation -->
         <div class="md:col-start-1 md:row-start-1 max-w-xs">
             <h1 class="text-2xl text-warm-brown mb-8 whitespace-nowrap">
-                <a href="../" class="hover:text-golden transition-colors">/ jacob ioffe 🚠</a><span class="project-breadcrumb"> / <span class="projects-link" id="projects-back">projects</span> / <span class="project-name" id="active-project-name"></span></span>
+                <a href="../" class="hover:text-golden transition-colors">/ jacob ioffe 🚠</a><span class="project-breadcrumb"> / <span class="projects-link" id="projects-back">projects</span></span>
             </h1>
         </div>
 
@@ -286,10 +283,10 @@
         </div>
 
         <!-- Project Detail (Right Column) - Sticky & Offset -->
-        <div id="project-detail-container" class="md:col-start-3 md:row-start-1 md:row-span-2 text-deep-red max-w-prose md:sticky md:top-8 md:self-start md:pt-32">
+        <div id="project-detail-container" class="md:col-start-3 md:row-start-1 md:row-span-2 text-deep-red text-lg max-w-prose md:sticky md:top-8 md:self-start md:pt-32">
             <!-- NeMo Retriever -->
             <div id="nemo" class="project-detail active">
-                <p class="text-base leading-relaxed mb-6">
+                <p class="leading-relaxed mb-6">
                     A scalable, performance-oriented document content and metadata extraction microservice. Uses specialized NVIDIA NIM microservices to find, contextualize, and extract text, tables, charts, and infographics for downstream generative applications.
                 </p>
                 <a href="https://docs.nvidia.com/nemo/retriever/latest/extraction/overview/" target="_blank" rel="noopener noreferrer" class="project-link">
@@ -304,10 +301,10 @@
 
             <!-- Depression Research -->
             <div id="depression" class="project-detail">
-                <p class="text-base leading-relaxed mb-4">
+                <p class="leading-relaxed mb-4">
                     A deep learning system for analyzing depression's proteomic architecture using UK Biobank data (53,000+ participants, 2,900 proteins). Implements Improved Deep Embedded Clustering with a symmetric autoencoder to investigate biological subtypes.
                 </p>
-                <p class="text-base leading-relaxed mb-6 font-medium">
+                <p class="leading-relaxed mb-6 font-medium">
                     Research with Weill Cornell Medicine under Dr. Logan Grosenick, Dr. Connor Liston, and Elias Scheer.
                 </p>
                 <a href="../static/pdf/cs5785_TermPaper_ji97_Final.pdf" class="project-link">
@@ -322,7 +319,7 @@
 
             <!-- Health AI -->
             <div id="health-ai" class="project-detail">
-                <p class="text-base leading-relaxed mb-6">
+                <p class="leading-relaxed mb-6">
                     Exploring how implementation of LLMs impacts energy, sustainability, and cost in the Stanford Medical System.
                 </p>
                 <a href="https://catalyst.nejm.org/doi/full/10.1056/CAT.25.0125" target="_blank" rel="noopener noreferrer" class="project-link">
@@ -336,7 +333,7 @@
 
             <!-- Waypoint -->
             <div id="waypoint" class="project-detail">
-                <p class="text-base leading-relaxed mb-6">
+                <p class="leading-relaxed mb-6">
                     An AI-powered research compliance automation system that streamlines the intake and routing of institutional review requests. Features document classification, requirement extraction, and intelligent routing to relevant compliance offices.
                 </p>
                 <a href="https://trywaypoint.co" target="_blank" rel="noopener noreferrer" class="project-link">
@@ -349,7 +346,7 @@
 
             <!-- CPU-GPU -->
             <div id="cpugpu" class="project-detail">
-                <p class="text-base leading-relaxed mb-6">
+                <p class="leading-relaxed mb-6">
                     A hybrid execution system for ultra-long context LLM inference on consumer hardware. Built for LLaMA 3.2 1B, intelligently offloads decoding to CPU while maintaining GPU-accelerated prefill, doubling or quadrupling maximum context length.
                 </p>
                 <a href="../static/pdf/ECE6950_TermPaper_ji97_final.pdf" class="project-link">
@@ -363,10 +360,10 @@
 
             <!-- BlueTape -->
             <div id="bluetape" class="project-detail">
-                <p class="text-base leading-relaxed mb-4">
+                <p class="leading-relaxed mb-4">
                     A real-time, chemical-specific monitoring platform bringing awareness to chemical drift. Currently piloting with BlueWhite.
                 </p>
-                <p class="text-base leading-relaxed mb-6 font-medium">
+                <p class="leading-relaxed mb-6 font-medium">
                     First place winner of MindState Ideation Competition.
                 </p>
                 <a href="https://www.figma.com/proto/VRRcborec02ikxnv41YJCJ/BlueTape-Pitch?node-id=1-2&p=f&t=tRTMgRJ30YW2UeMB-1&scaling=contain&content-scaling=fixed&page-id=0%3A1" target="_blank" rel="noopener noreferrer" class="project-link">
@@ -380,7 +377,7 @@
 
             <!-- J&J -->
             <div id="jnj" class="project-detail">
-                <p class="text-base leading-relaxed mb-6">
+                <p class="leading-relaxed mb-6">
                     Benchmarking and optimization framework for GROMACS molecular dynamics simulations using NVIDIA MPS. Achieved 30% throughput improvement for simulations ranging from 6k to 12M atoms.
                 </p>
                 <img loading="lazy" src="../static/img/jnj.png" alt="J&J" class="w-full max-w-lg rounded-lg">
@@ -392,7 +389,7 @@
 
             <!-- Heart Murmur -->
             <div id="heartmurmur" class="project-detail">
-                <p class="text-base leading-relaxed mb-6">
+                <p class="leading-relaxed mb-6">
                     ML system for detecting heart murmurs in phonocardiogram recordings, optimized for resource-constrained healthcare settings. Achieved 86.67% recall with 96.03% precision using MFCC-based feature extraction.
                 </p>
                 <a href="../static/pdf/Group_4_MLinHealthProjectFinalReport.pdf" class="project-link">
@@ -406,7 +403,7 @@
 
             <!-- DNN Primitives -->
             <div id="dnn" class="project-detail">
-                <p class="text-base leading-relaxed mb-6">
+                <p class="leading-relaxed mb-6">
                     TVM-based implementation of deep learning primitives (1D Conv, GEMM, 2D Depthwise) with hardware-specific optimizations. Achieved 220% speedup over baseline for CPU Conv through tiling, vectorization, and memory hierarchy optimizations.
                 </p>
                 <img loading="lazy" src="../static/img/tvm.png" alt="TVM" class="w-full max-w-lg rounded-lg">
@@ -418,7 +415,7 @@
 
             <!-- TinyConv -->
             <div id="tinyconv" class="project-detail">
-                <p class="text-base leading-relaxed mb-6">
+                <p class="leading-relaxed mb-6">
                     Hardware-optimized speech recognition for resource-constrained devices. Achieved 75% parameter reduction and 18% runtime improvement while maintaining 85% accuracy through structured pruning and quantization-aware training.
                 </p>
                 <img loading="lazy" src="../static/img/tinyconv3.png" alt="TinyConv" class="w-full max-w-lg rounded-lg">
@@ -430,7 +427,7 @@
 
             <!-- JournalAI -->
             <div id="journalai" class="project-detail">
-                <p class="text-base leading-relaxed mb-6 font-medium">
+                <p class="leading-relaxed mb-6 font-medium">
                     1st place at LlamaHack, a 100-person Cornell Tech hackathon open to all Ivy League students.
                 </p>
                 <a href="https://devpost.com/software/journal-ai" target="_blank" rel="noopener noreferrer" class="project-link">
@@ -444,7 +441,7 @@
 
             <!-- MiniTorch -->
             <div id="minitorch" class="project-detail">
-                <p class="text-base leading-relaxed mb-6">
+                <p class="leading-relaxed mb-6">
                     A DIY teaching library for ML engineers to learn about deep learning internals. Pure Python re-implementation of the Torch API designed to be simple, easy-to-read, tested, and incremental.
                 </p>
                 <a href="https://minitorch.github.io" target="_blank" rel="noopener noreferrer" class="project-link">
@@ -470,7 +467,6 @@
         const projectsList = document.getElementById('projects-list');
         const projectItems = document.querySelectorAll('.project-item');
         const breadcrumb = document.querySelector('.project-breadcrumb');
-        const projectNameEl = document.getElementById('active-project-name');
         const projectsBack = document.getElementById('projects-back');
         const focusTitle = document.getElementById('focus-title');
         
@@ -484,8 +480,7 @@
             const projectId = selectedItem.dataset.project;
             const projectName = selectedItem.textContent.trim();
             
-            // Update breadcrumb and focus title
-            projectNameEl.textContent = projectName;
+            // Update focus title and show breadcrumb
             focusTitle.textContent = projectName;
             breadcrumb.classList.add('visible');
             
@@ -527,7 +522,6 @@
                     // Switch to different project
                     const projectId = this.dataset.project;
                     const name = this.textContent.trim();
-                    projectNameEl.textContent = name;
                     focusTitle.textContent = name;
                     
                     projectItems.forEach(el => {

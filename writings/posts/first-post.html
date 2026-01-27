@@ -7,6 +7,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
     <link rel="manifest" href="/favicon/site.webmanifest">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="view-transition" content="same-origin">
     <title>The Art of Building Static Sites | Jacob Ioffe</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -26,7 +27,24 @@
         }
     </script>
     <style>
-        /* No additional styles needed - using Tailwind */
+        /* View Transitions */
+        @view-transition {
+            navigation: auto;
+        }
+        ::view-transition-old(root) {
+            animation: fade-out 0.2s ease-out;
+        }
+        ::view-transition-new(root) {
+            animation: fade-in 0.3s ease-out;
+        }
+        @keyframes fade-out {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
     </style>
 </head>
 <body class="font-sans w-11/12 md:w-3/5 mx-auto my-2 md:my-20 bg-bg-cream">
