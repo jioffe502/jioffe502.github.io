@@ -26,46 +26,26 @@
         }
     </script>
     <style>
-        .header-fade {
-            position: relative;
-            margin-top: -2rem;
-            padding-top: 2rem;
-        }
-        
-        .header-fade::after {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 120px;
-            background: linear-gradient(to bottom, 
-                rgba(228, 228, 213, 1) 0%,
-                rgba(228, 228, 213, 1) 60%,
-                rgba(228, 228, 213, 0) 100%);
-            z-index: -1;
-            pointer-events: none;
-        }
+        /* No additional styles needed - using Tailwind */
     </style>
 </head>
 <body class="font-sans w-11/12 md:w-3/5 mx-auto my-2 md:my-20 bg-bg-cream">
     <main class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] md:grid-rows-[auto_1fr_auto] gap-8 min-h-[80vh]">
         <!-- Header with home navigation -->
-        <div class="md:col-start-1 md:row-start-1 md:sticky md:top-0 z-10">
-            <div class="header-fade">
-                <nav class="text-2xl text-warm-brown mb-8 pt-8">
-                    <a href="../../" class="hover:text-golden transition-colors">/ jacob ioffe</a>
-                    <a href="../writings.html" class="hover:text-golden transition-colors"> / writings</a>
-                </nav>
-                <div class="mt-8">
-                    <h2 class="text-xl text-deep-red mb-4">The Art of Building Static Sites</h2>
-                    <p class="text-sm text-muted-red">April 6, 2025</p>
-                </div>
-            </div>
+        <div class="md:col-start-1 md:row-start-1 max-w-xs">
+            <h1 class="text-2xl text-warm-brown mb-4 whitespace-nowrap">
+                <a href="../../" class="hover:text-golden transition-colors">/ jacob ioffe 🚠</a> / <a href="../writings.html" class="hover:text-golden transition-colors">writings</a>
+            </h1>
+            <p class="text-sm text-muted-red mb-8">April 6, 2025</p>
+        </div>
+        
+        <!-- Post title - left column -->
+        <div class="md:col-start-1 md:row-start-2 max-w-xs">
+            <h2 class="text-xl font-bold text-deep-red">The Art of Building Static Sites</h2>
         </div>
 
         <!-- Blog Content (full width on mobile, offset on desktop) -->
-        <article class="md:col-start-3 md:row-start-2 text-deep-red text-lg max-w-prose mx-auto md:mx-0 pt-8">
+        <article class="md:col-start-3 md:row-start-1 md:row-span-2 text-deep-red text-lg max-w-prose md:mt-32">
             <p class="mb-6">
                 Modern web development has evolved into an overwhelming chain of interconnected services, frameworks, and configurations. While this sophistication enables powerful applications with fast iteration and rich UX, the reality is that even simple projects now require orchestrating numerous components each with its own learning curve or documentation set to read and manage.
             </p>
