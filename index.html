@@ -8,6 +8,8 @@
     <link rel="manifest" href="/favicon/site.webmanifest?v=2">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jacob Ioffe's Website</title>
+    <meta name="description" content="Jacob Ioffe - Software Engineer at NVIDIA working on NeMo Retriever. Cornell Tech graduate specializing in deep learning and healthcare AI.">
+    <link rel="canonical" href="https://jioffe502.github.io/">
     
     <meta property="og:title" content="Jacob Ioffe - Software Engineer & Researcher">
     <meta property="og:description" content="Software engineer and researcher at Cornell Tech">
@@ -21,8 +23,30 @@
     <meta name="twitter:description" content="Software engineer and researcher at Cornell Tech">
     <meta name="twitter:image" content="https://jioffe502.github.io/tovah.png">
 
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jacob Ioffe",
+        "url": "https://jioffe502.github.io",
+        "jobTitle": "Software Engineer",
+        "worksFor": {
+            "@type": "Organization",
+            "name": "NVIDIA"
+        },
+        "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Cornell Tech"
+        },
+        "sameAs": [
+            "https://github.com/jioffe502",
+            "https://twitter.com/ioffejacob",
+            "https://www.linkedin.com/in/jacob-ioffe"
+        ]
+    }
+    </script>
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="./css/style.css">
     <script>
         tailwind.config = {
             theme: {
@@ -41,10 +65,10 @@
     </script>
 </head>
 <body class="font-sans w-11/12 md:w-3/5 mx-auto my-2 md:my-20 bg-bg-cream">
-    <main class="grid grid-cols-[1fr_auto_1fr] grid-rows-[auto_1fr_auto] gap-8 min-h-[80vh]">
-        <!-- LEFT COLUMN -->
-        <div class="col-start-1 row-start-1 sticky top-8 max-w-xs">
-            <h1 class="text-2xl text-warm-brown mb-8">
+    <main class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] md:grid-rows-[auto_1fr_auto] gap-8 min-h-[80vh]">
+        <!-- LEFT COLUMN (stacks on mobile, offset on desktop) -->
+        <div class="md:col-start-1 md:row-start-1 md:sticky md:top-8 max-w-xs">
+            <h1 class="text-2xl text-warm-brown mb-8 whitespace-nowrap">
                 jacob ioffe 🚠
             </h1>
 
@@ -76,7 +100,7 @@
                        })" 
                        class="text-xl font-bold p-1 text-deep-red hover:text-golden hover:scale-105 hover:-rotate-2 transition-all duration-300 ease-in-out inline-block">linkedin</a>
                 </li>
-                <li class="font-bold my-3">
+                <!-- <li class="font-bold my-3">
                     <a href="static/pdf/jacobioffe_CV_MLSys.pdf" 
                        onclick="window.goatcounter.count({
                          path: 'nav-resume-click',
@@ -84,7 +108,7 @@
                          event: true
                        })" 
                        class="text-xl font-bold p-1 text-deep-red hover:text-golden hover:scale-105 hover:-rotate-2 transition-all duration-300 ease-in-out inline-block">resume</a>
-                </li>
+                </li> -->
                 <li class="font-bold my-3">
                     <a href="./projects/projects.html" 
                        onclick="window.goatcounter.count({
@@ -115,21 +139,21 @@
             </ul>
         </div>
 
-        <!-- RIGHT COLUMN -->
-        <div class="col-start-3 row-start-2 mt-42 text-deep-red text-lg max-w-prose">
+        <!-- RIGHT COLUMN (full width on mobile, offset on desktop) -->
+        <div class="md:col-start-3 md:row-start-2 md:mt-42 text-deep-red text-lg max-w-prose">
             <p class="mb-4">
-                I'm a software engineer and researcher at Cornell Tech, working at the intersection of machine learning and healthcare. After my degree, I am joining Nvidia to work on GPU-accelerated LLM Data Applications.
+                I'm a software engineer at NVIDIA building GPU-accelerated document extraction and retrieval for LLM applications.            
             </p>
             <p class="mb-4">
-                My research focuses on how deep learning can be used efficiently and effectively across healthcare systems. I'm particularly interested in how we might use computation to interpret and synthesize the vast landscape of health data signals to augment scientific intelligence and decision-making.
+                I studied at Cornell Tech with a focus on machine learning and neuroscience. I'm passionate about using computation to interpret health data and augment scientific intelligence and decision-making.
             </p>
             <p>
                 When I'm not coding, you can find me <a href="gallery/gallery.html" class="underline hover:text-golden transition-colors">taking photos of my dog</a>, exercising, or sitting about in New York City.
             </p>
         </div>
 
-        <!-- Previously was using MDN's footer class but i didnt like how non flexible it was... it would run into my paragraph text -->
-        <div class="col-start-1 row-start-3 mb-4">
+        <!-- Footer (flows naturally on mobile, positioned on desktop) -->
+        <div class="md:col-start-1 md:row-start-3 mb-4 mt-8 md:mt-0">
             <p class="text-sm text-dark-red whitespace-nowrap">
                 * Its like coffee with a y
             </p>

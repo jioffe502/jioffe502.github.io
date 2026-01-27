@@ -8,8 +8,20 @@
     <link rel="manifest" href="/favicon/site.webmanifest?v=2">    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | Jacob Ioffe</title>
+    <meta name="description" content="Projects by Jacob Ioffe - Software Engineer at NVIDIA. Deep learning, ML systems, healthcare AI, and more.">
+    <link rel="canonical" href="https://jioffe502.github.io/projects/projects.html">
+    
+    <meta property="og:title" content="Projects | Jacob Ioffe">
+    <meta property="og:description" content="Projects by Jacob Ioffe - Software Engineer at NVIDIA. Deep learning, ML systems, healthcare AI, and more.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jioffe502.github.io/projects/projects.html">
+    
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@ioffejacob">
+    <meta name="twitter:title" content="Projects | Jacob Ioffe">
+    <meta name="twitter:description" content="Projects by Jacob Ioffe - Software Engineer at NVIDIA. Deep learning, ML systems, healthcare AI, and more.">
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="/css/style.css">
     <script>
         tailwind.config = {
             theme: {
@@ -27,334 +39,510 @@
         }
     </script>
     <style>
-        .header-fade {
+        .project-item {
+            cursor: pointer;
+            transition: opacity 0.3s ease, transform 0.3s ease, padding-left 0.2s ease, color 0.2s ease;
             position: relative;
-            margin-top: -2rem;
-            padding-top: 2rem;
+            padding-left: 0;
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: calc(var(--item-index, 0) * 25ms);
+        }
+        .project-item:hover {
+            padding-left: 8px;
+        }
+        .project-item.active {
+            color: #f4c16c;
+            padding-left: 8px;
         }
         
-        .header-fade::after {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 120px;
-            background: linear-gradient(to bottom, 
-                rgba(228, 228, 213, 1) 0%,
-                rgba(228, 228, 213, 1) 60%,
-                rgba(228, 228, 213, 0) 100%);
-            z-index: -1;
+        /* Focus mode: hide non-selected items */
+        .projects-list.focus-mode .project-item.hidden {
+            opacity: 0;
+            transform: translateY(-8px);
             pointer-events: none;
+            position: absolute;
+            visibility: hidden;
+        }
+        
+        /* Focus mode: the selected/focused item */
+        .projects-list.focus-mode .project-item.focused {
+            opacity: 0;
+            position: absolute;
+            visibility: hidden;
+        }
+        
+        /* Year labels */
+        .year-label {
+            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            opacity: 1;
+        }
+        .projects-list.focus-mode .year-label {
+            opacity: 0;
+            transform: translateY(-4px);
+            pointer-events: none;
+            position: absolute;
+            visibility: hidden;
+        }
+        
+        /* Breadcrumb in header */
+        .project-breadcrumb {
+            display: inline;
+            opacity: 0;
+            transform: translateX(-8px);
+            transition: opacity 0.3s ease 0.15s, transform 0.3s ease 0.15s;
+        }
+        .project-breadcrumb.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .project-breadcrumb .projects-link {
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .project-breadcrumb .projects-link:hover {
+            color: #f4c16c;
+        }
+        
+        /* Focus mode layout - split screen takeover */
+        main.focus-mode {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            grid-template-rows: auto auto 1fr;
+            gap: 2rem;
+            min-height: 70vh;
+        }
+        
+        /* Title anchor - left side, same size as list items */
+        .focus-title {
+            display: none;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #9b3823;
+            line-height: 1.3;
+            align-self: start;
+            white-space: nowrap;
+        }
+        main.focus-mode .focus-title {
+            display: block;
+            grid-column: 1;
+            grid-row: 2;
+            animation: fadeUp 0.35s ease;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Detail content - right side, pushed down for diagonal */
+        main.focus-mode #project-detail-container {
+            grid-column: 2;
+            grid-row: 2 / 4;
+            position: static;
+            margin-top: 8rem;
+            max-width: 65ch;
+            animation: slideIn 0.4s ease 0.1s both;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(16px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Header spans full width in focus mode */
+        main.focus-mode > div:first-child {
+            grid-column: 1 / -1;
+        }
+        
+        /* Keep footer at bottom in focus mode */
+        main.focus-mode > div:last-child {
+            grid-column: 1 / -1;
+            grid-row: 4;
+            align-self: end;
+        }
+        
+        /* Mobile adjustments */
+        @media (max-width: 768px) {
+            .project-breadcrumb {
+                display: block;
+                margin-top: 0.25rem;
+            }
+            .projects-list.focus-mode {
+                min-height: 0;
+            }
+            main.focus-mode {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            main.focus-mode .focus-title {
+                font-size: 1.25rem;
+                grid-row: 2;
+            }
+            main.focus-mode #project-detail-container {
+                grid-column: 1;
+                grid-row: 3;
+                margin-top: 0;
+            }
+        }
+        
+        /* Project detail - hidden by default, shown in focus mode */
+        #project-detail-container {
+            display: none;
+        }
+        main.focus-mode #project-detail-container {
+            display: block;
+        }
+        .project-detail {
+            display: none;
+        }
+        .project-detail.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .project-link {
+            display: inline-block;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+            border-radius: 0.5rem;
+        }
+        .project-link:hover {
+            border-color: #f4c16c;
+            transform: translateY(-2px);
+        }
+        .tag {
+            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.025em;
+            text-transform: uppercase;
         }
     </style>
 </head>
 <body class="font-sans w-11/12 md:w-3/5 mx-auto my-2 md:my-20 bg-bg-cream">
-    <main class="grid grid-cols-[1fr_auto_1fr] grid-rows-[auto_1fr_auto] gap-8 min-h-[80vh]">
+    <main class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] md:grid-rows-[auto_1fr_auto] gap-8 min-h-[80vh]">
         <!-- Header with home navigation -->
-        <div class="col-start-1 row-start-1 sticky top-0 z-10">
-            <h1 class="text-2xl text-warm-brown mb-8 header-fade pt-8">
-                <a href="../" class="hover:text-golden transition-colors">/ jacob ioffe 🚠</a>
+        <div class="md:col-start-1 md:row-start-1 max-w-xs">
+            <h1 class="text-2xl text-warm-brown mb-8 whitespace-nowrap">
+                <a href="../" class="hover:text-golden transition-colors">/ jacob ioffe 🚠</a><span class="project-breadcrumb"> / <span class="projects-link" id="projects-back">projects</span></span>
             </h1>
         </div>
 
-        <!-- Projects Container -->
-        <div class="col-start-1 col-span-3 row-start-2 flex flex-col gap-24">
-            <!-- Project 1: Left card, Right text -->
-            <div class="flex flex-col md:flex-row gap-12 items-center">
-                <!-- Project Card -->
-                <a href="../static/pdf/cs5785_TermPaper_ji97_Final.pdf" class="md:w-1/2 group">
-                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
-                        <div class="relative">
-                            <h3 class="text-2xl font-bold text-deep-red mb-4">Deep Embedded Clustering Analysis of Depression's Proteomic Architecture                            <div class="mb-4">
-                                <img loading="lazy" src="../static/img/wcm.png" alt="Project preview" class="w-full h-48 object-contain rounded-md">
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">ML</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Computational Biology</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Python</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">UK Biobank</span>
-                            </div>
-                        </div>
-                    </article>
-                </a>
-                <!-- Project Description -->
-                <div class="md:w-1/2 text-deep-red text-lg">
-                    <p>
-                        A deep learning system for analyzing depression's proteomic architecture using UK Biobank data (53,000+ participants, 2,900 proteins). Implements Improved Deep Embedded Clustering with a symmetric autoencoder (d-500-500-2000-16 architecture) to investigate biological subtypes. Key findings demonstrate continuous rather than categorical protein expression patterns, with robust demographic signal detection and validation across multiple clustering approaches (PCA+k-means, UMAP+HDBSCAN). <b>Research done with Weill Cornell Medicine under Dr. Logan Grosenick, Dr. Connor Liston, and Elias Scheer.</b>
-                    </p>
-                </div>
-            </div>
+        <!-- Focus mode title anchor -->
+        <h2 class="focus-title" id="focus-title"></h2>
 
-            <!-- Project 2: Right card, Left text (reversed) -->
-            <div class="flex flex-col md:flex-row-reverse gap-12 items-center">
-                <!-- Project Card -->
-                <a href="https://trywaypoint.co" class="md:w-1/2 group">
-                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
-                        <div class="relative">
-                            <h3 class="text-2xl font-bold text-deep-red mb-4">Waypoint.</h3>
-                            <div class="mb-4">
-                                <img loading="lazy" src="../static/img/waypoint-bg copy.png" alt="Project preview" class="w-full h-48 object-contain rounded-md">
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Technial Co-Founder</span>
-                            </div>
-                        </div>
-                    </article>
-                </a>
-                <!-- Project Description -->
-                <div class="md:w-1/2 text-deep-red text-lg">
-                    <p>
-                        An AI-powered research compliance automation system that streamlines the intake and routing of institutional review requests. The platform uses specialized agents to evaluate and process different types of compliance documents (IRB protocols, data use agreements, BAAs), automatically determining appropriate workflows and institutional requirements. Features include document classification, requirement extraction, and intelligent routing to relevant compliance offices, with custom CRM integration for tracking request status and maintaining audit trails.
-                    </p>
-                </div>
-            </div>
+        <!-- Projects List (Left Column) -->
+        <div class="md:col-start-1 md:row-start-2 max-w-xs projects-list" id="projects-list">
+            <p class="year-label text-xs text-muted-red mb-4">now</p>
+            
+            <p class="project-item text-xl font-bold text-deep-red hover:text-golden mb-3 active" data-project="nemo">
+                NeMo Retriever Extraction
+            </p>
 
-            <!-- Project 3: Left card, Right text -->
-            <div class="flex flex-col md:flex-row gap-12 items-center">
-                <!-- Project Card -->
-                <a href="../static/pdf/ECE6950_TermPaper_ji97_final.pdf" class="md:w-1/2 group">
-                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
-                        <div class="relative">
-                            <h3 class="text-2xl font-bold text-deep-red mb-4">Optimizing LLM Inference Through CPU-GPU Hybrid Execution<div class="mb-4">
-                                <img loading="lazy" src="../static/img/cpugpu3.png" alt="Project preview" class="w-full h-48 object-contain rounded-md">
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Deep Learning</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">ML Systems</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Python</span>
-                            </div>
-                        </div>
-                    </article>
-                </a>
-                <!-- Project Description -->
-                <div class="md:w-1/2 text-deep-red text-lg">
-                    <p>
-                        A hybrid CPU-GPU execution system for enabling ultra-long context LLM inference on consumer hardware. Built for the LLaMA 3.2 1B model, the system intelligently offloads decoding to CPU while maintaining GPU-accelerated prefill, achieving one-third of GPU-only throughput while doubling or quadrupling maximum context length. Features dynamic Key-Value cache management and quantization optimizations for memory-constrained environments.
-                    </p>
-                </div>
-            </div>
+            <p class="year-label text-xs text-muted-red mb-4 mt-8">2025</p>
+            
+            <p class="project-item text-xl font-bold text-deep-red hover:text-golden mb-3" data-project="depression">
+                Depression's Proteomic Architecture
+            </p>
+            <p class="project-item text-xl font-bold text-deep-red hover:text-golden mb-3" data-project="health-ai">
+                Sustainably Advancing Health AI
+            </p>
+            <p class="project-item text-xl font-bold text-deep-red hover:text-golden mb-3" data-project="waypoint">
+                Waypoint
+            </p>
+            <p class="project-item text-xl font-bold text-deep-red hover:text-golden mb-3" data-project="cpugpu">
+                CPU-GPU Hybrid LLM Inference
+            </p>
+            <p class="project-item text-xl font-bold text-deep-red hover:text-golden mb-3" data-project="bluetape">
+                BlueTape
+            </p>
 
-            <!-- Project 4: Right card, Left text (reversed) -->
-            <div class="flex flex-col md:flex-row-reverse gap-12 items-center">
-                <!-- Project Card -->
-                <a href="" class="md:w-1/2 group">
-                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
-                        <div class="relative">
-                            <h3 class="text-2xl font-bold text-deep-red mb-4">Sustainably Advancing Health AI</h3>
-                            <div class="mb-4">
-                                <img loading="lazy" src="../static/img/stanfordmed.png" alt="Project preview" class="w-full h-48 object-contain rounded-md">
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Sustainable Computing</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">LLM Inference</span>
-                            </div>
-                        </div>
-                    </article>
-                </a>
-                <!-- Project Description -->
-                <div class="md:w-1/2 text-deep-red text-lg">
-                    <p> Exploring how implementation of LLMs impacts energy, sustainability, and cost in the Stanford Medical System.</p>
-                </div>
-            </div>
-
-            <!-- Project 5: Left card, Right text -->
-            <div class="flex flex-col md:flex-row gap-12 items-center">
-                <!-- Project Card -->
-                <a href="https://www.figma.com/proto/VRRcborec02ikxnv41YJCJ/BlueTape-Pitch?node-id=1-2&p=f&t=tRTMgRJ30YW2UeMB-1&scaling=contain&content-scaling=fixed&page-id=0%3A1" class="md:w-1/2 group">
-                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
-                        <div class="relative">
-                            <h3 class="text-2xl font-bold text-deep-red mb-4">BlueTape<div class="mb-4">
-                                <img loading="lazy" src="../static/img/blue-tape.png" alt="Project preview" class="w-full h-48 object-contain rounded-md">
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">AgTech</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Product Design</span>
-                            </div>
-                        </div>
-                    </article>
-                </a>
-                <!-- Project Description -->
-                <div class="md:w-1/2 text-deep-red text-lg">
-                    <p>
-                        BlueTape is a real-time, chemical-specific monitoring platform bringing awareness to chemical drift that occurs. Currently piloting with BlueWhite. <b>First place winner of MindState Ideation Competition.</b>
-                    </p>
-                </div>
-            </div>
-
-            <!-- Project 6: Right card, Left text (reversed) -->
-            <div class="flex flex-col md:flex-row-reverse gap-12 items-center">
-                <!-- Project Card -->
-                <a href="" class="md:w-1/2 group">
-                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
-                        <div class="relative">
-                            <h3 class="text-2xl font-bold text-deep-red mb-4">Molecular Dynamics Profiling at J&J Innovative Medicine</h3>
-                            <div class="mb-4">
-                                <img loading="lazy" src="../static/img/jnj.png" alt="Project preview" class="w-full h-48 object-contain rounded-md">
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">NVIDIA Gromacs</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Drug Discovery</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Linux</span>
-
-                            </div>
-                        </div>
-                    </article>
-                </a>
-                <!-- Project Description -->
-                <div class="md:w-1/2 text-deep-red text-lg">
-                    <p> 
-                        A benchmarking and optimization framework for GROMACS molecular dynamics simulations using NVIDIA MPS. The system enables efficient GPU sharing across multiple simulation instances through intelligent resource allocation and workload scheduling. Achieved 30% throughput improvement for molecular simulations ranging from 6k to 12M atoms, with automated performance profiling and cost optimization for drug discovery pipelines.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Project 7: Left card, Right text -->
-            <div class="flex flex-col md:flex-row gap-12 items-center">
-                <!-- Project Card -->
-                <a href="" class="md:w-1/2 group">
-                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
-                        <div class="relative">
-                            <h3 class="text-2xl font-bold text-deep-red mb-4">DNN Primitives<div class="mb-4">
-                                <img loading="lazy" src="../static/img/tvm.png" alt="Project preview" class="w-full h-48 object-contain rounded-md">
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">TVM</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Deep Learning</span>
-                            </div>
-                        </div>
-                    </article>
-                </a>
-                <!-- Project Description -->
-                <div class="md:w-1/2 text-deep-red text-lg">
-                    <p>
-                        A TVM-based implementation of fundamental deep learning primitives (1D Conv, GEMM, 2D Depthwise) with hardware-specific optimizations. Achieved 220% speedup over baseline TVM implementation for CPU Conv and 40% improvement for GPU Conv/GEMM through systematic application of tiling, vectorization, and memory hierarchy optimizations. Features hardware-aware scheduling strategies with automated parameter tuning for cache sizes, SIMD capabilities, and thread block configurations.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Project 8: Right card, Left text (reversed) -->
-            <div class="flex flex-col md:flex-row-reverse gap-12 items-center">
-                <!-- Project Card -->
-                <a href="" class="md:w-1/2 group">
-                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
-                        <div class="relative">
-                            <h3 class="text-2xl font-bold text-deep-red mb-4">TinyConv</h3>
-                            <div class="mb-4">
-                                <img loading="lazy" src="../static/img/tinyconv3.png" alt="Project preview" class="w-full h-48 object-contain rounded-md">
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">NVIDIA Gromacs</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Drug Discovery</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Linux</span>
-
-                            </div>
-                        </div>
-                    </article>
-                </a>
-                <!-- Project Description -->
-                <div class="md:w-1/2 text-deep-red text-lg">
-                    <p> 
-                        A hardware-optimized speech recognition model for resource-constrained devices, implementing structured pruning and quantization-aware training. Achieved 75% parameter reduction and 18% runtime improvement while maintaining 85% accuracy. Key features include channel-aligned structured pruning for predictable memory access, minifloat quantization with custom exponent/mantissa configurations, and a comprehensive hardware-in-the-loop validation pipeline for Arduino deployment.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Project 9: Left card, Right text -->
-            <div class="flex flex-col md:flex-row gap-12 items-center">
-                <!-- Project Card -->
-                <a href="../static/pdf/Group_4_MLinHealthProjectFinalReport.pdf" class="md:w-1/2 group">
-                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
-                        <div class="relative">
-                            <h3 class="text-2xl font-bold text-deep-red mb-4">Heart Murmur Detection<div class="mb-4">
-                                <img loading="lazy" src="../static/img/Screenshot 2025-04-06 at 11.35.58 PM.png" alt="Project preview" class="w-full h-48 object-contain rounded-md">
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Python</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Machine Learning</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Signal Processing</span>
-                            </div>
-                        </div>
-                    </article>
-                </a>
-                <!-- Project Description -->
-                <div class="md:w-1/2 text-deep-red text-lg">
-                    <p>
-                        A machine learning system for detecting heart murmurs in phonocardiogram recordings, optimized for resource-constrained healthcare settings. Built on the CirCor DigiScope dataset (5230 recordings), the system uses careful signal processing and traditional ML models to achieve 86.67% recall with 96.03% precision. Key features include location-specific models (PV, AV, TV, MV), MFCC-based feature extraction, and recall-optimized classification thresholds. Deployed as a Streamlit application with SHAP value explanations for clinical interpretability.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Project 10: Right card, Left text (reversed) -->
-            <div class="flex flex-col md:flex-row-reverse gap-12 items-center">
-                <!-- Project Card -->
-                <a href="https://minitorch.github.io" class="md:w-1/2 group">
-                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
-                        <div class="relative">
-                            <h3 class="text-2xl font-bold text-deep-red mb-4">MiniTorch</h3>
-                            <div class="mb-4">
-                                <img loading="lazy" src="../static/img/minitorch.png" alt="Project preview" class="w-full h-48 object-contain rounded-md">
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">PyTorch</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Numpy</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Python</span>
-                            </div>
-                        </div>
-                    </article>
-                </a>
-                <!-- Project Description -->
-                <div class="md:w-1/2 text-deep-red text-lg">
-                    <p> MiniTorch is a diy teaching library for machine learning engineers who wish to learn about the internal concepts underlying deep learning systems. It is a pure Python re-implementation of the Torch API designed to be simple, easy-to-read, tested, and incremental.</p>
-                </div>
-            </div>
-
-            <!-- Project 11: Left card, Right text -->
-            <div class="flex flex-col md:flex-row gap-12 items-center">
-                <!-- Project Card -->
-                <a href="https://devpost.com/software/journal-ai?_gl=1*17tk4n4*_gcl_au*MTA0MTQ0MzcxOC4xNzQzOTk2Njcz*_ga*MTg2OTA5NzYwNC4xNzQzOTk2Njcz*_ga_0YHJK3Y10M*MTc0Mzk5NjY3My4xLjEuMTc0Mzk5NjY5NS4wLjAuMA.." class="md:w-1/2 group">
-                    <article class="relative bg-white/10 rounded-lg p-6 hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-1">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-deep-red to-golden opacity-0 group-hover:opacity-20 rounded-lg blur transition duration-300"></div>
-                        <div class="relative">
-                            <h3 class="text-2xl font-bold text-deep-red mb-4">JournalAI<div class="mb-4">
-                                <img loading="lazy" src="../static/img/llamahack.png" alt="Project preview" class="w-full h-48 object-contain rounded-md">
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">Python</span>
-                                <span class="px-3 py-1 text-sm bg-deep-red/10 text-deep-red rounded-full">RAG</span>
-                            </div>
-                        </div>
-                    </article>
-                </a>
-                <!-- Project Description -->
-                <div class="md:w-1/2 text-deep-red text-lg">
-                    <p>
-                        JournalAI was a Hackathon project that won 1st place at (<a href="http://llamahack.com" class="text-warm-brown hover:text-deep-red transition-colors">LlamaHack</a>), a 100 person Cornell-Tech Hackathon open to all Ivy League students.
-                    </p>
-                </div>
-            </div>
-
-            <!-- end projects -->
+            <p class="year-label text-xs text-muted-red mb-4 mt-8">2024</p>
+            
+            <p class="project-item text-xl font-bold text-deep-red hover:text-golden mb-3" data-project="jnj">
+                Molecular Dynamics at J&J
+            </p>
+            <p class="project-item text-xl font-bold text-deep-red hover:text-golden mb-3" data-project="heartmurmur">
+                Heart Murmur Detection
+            </p>
+            <p class="project-item text-xl font-bold text-deep-red hover:text-golden mb-3" data-project="dnn">
+                DNN Primitives
+            </p>
+            <p class="project-item text-xl font-bold text-deep-red hover:text-golden mb-3" data-project="tinyconv">
+                TinyConv
+            </p>
+            <p class="project-item text-xl font-bold text-deep-red hover:text-golden mb-3" data-project="journalai">
+                JournalAI
+            </p>
+            <p class="project-item text-xl font-bold text-deep-red hover:text-golden mb-3" data-project="minitorch">
+                MiniTorch
+            </p>
         </div>
 
-        
+        <!-- Project Detail (Right Column) - Sticky & Offset -->
+        <div id="project-detail-container" class="md:col-start-3 md:row-start-1 md:row-span-2 text-deep-red text-lg max-w-prose md:sticky md:top-8 md:self-start md:pt-32">
+            <!-- NeMo Retriever -->
+            <div id="nemo" class="project-detail active">
+                <p class="leading-relaxed mb-6">
+                    A scalable, performance-oriented document content and metadata extraction microservice. Uses specialized NVIDIA NIM microservices to find, contextualize, and extract text, tables, charts, and infographics for downstream generative applications.
+                </p>
+                <a href="https://docs.nvidia.com/nemo/retriever/latest/extraction/overview/" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <img loading="lazy" src="../static/img/overview-extraction.png" alt="NeMo Retriever Extraction Pipeline" class="w-full max-w-lg rounded-lg">
+                </a>
+                <div class="flex flex-wrap gap-2 mt-5">
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">NVIDIA</span>
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">Multimodal Document Intelligence</span>
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">RAG</span>
+                </div>
+            </div>
+
+            <!-- Depression Research -->
+            <div id="depression" class="project-detail">
+                <p class="leading-relaxed mb-4">
+                    A deep learning system for analyzing depression's proteomic architecture using UK Biobank data (53,000+ participants, 2,900 proteins). Implements Improved Deep Embedded Clustering with a symmetric autoencoder to investigate biological subtypes.
+                </p>
+                <p class="leading-relaxed mb-6 font-medium">
+                    Research with Weill Cornell Medicine under Dr. Logan Grosenick, Dr. Connor Liston, and Elias Scheer.
+                </p>
+                <a href="../static/pdf/cs5785_TermPaper_ji97_Final.pdf" class="project-link">
+                    <img loading="lazy" src="../static/img/wcm.png" alt="Weill Cornell Medicine" class="w-full max-w-lg rounded-lg">
+                </a>
+                <div class="flex flex-wrap gap-2 mt-5">
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">ML</span>
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">Computational Biology</span>
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">UK Biobank</span>
+                </div>
+            </div>
+
+            <!-- Health AI -->
+            <div id="health-ai" class="project-detail">
+                <p class="leading-relaxed mb-6">
+                    Exploring how implementation of LLMs impacts energy, sustainability, and cost in the Stanford Medical System.
+                </p>
+                <a href="https://catalyst.nejm.org/doi/full/10.1056/CAT.25.0125" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <img loading="lazy" src="../static/img/stanfordmed.png" alt="Stanford Medicine" class="w-full max-w-lg rounded-lg">
+                </a>
+                <div class="flex flex-wrap gap-2 mt-5">
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">Sustainable Computing</span>
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">LLM Inference</span>
+                </div>
+            </div>
+
+            <!-- Waypoint -->
+            <div id="waypoint" class="project-detail">
+                <p class="leading-relaxed mb-6">
+                    An AI-powered research compliance automation system that streamlines the intake and routing of institutional review requests. Features document classification, requirement extraction, and intelligent routing to relevant compliance offices.
+                </p>
+                <a href="https://trywaypoint.co" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <img loading="lazy" src="../static/img/waypoint-bg copy.png" alt="Waypoint" class="w-full max-w-lg rounded-lg">
+                </a>
+                <div class="flex flex-wrap gap-2 mt-5">
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">Technical Co-Founder</span>
+                </div>
+            </div>
+
+            <!-- CPU-GPU -->
+            <div id="cpugpu" class="project-detail">
+                <p class="leading-relaxed mb-6">
+                    A hybrid execution system for ultra-long context LLM inference on consumer hardware. Built for LLaMA 3.2 1B, intelligently offloads decoding to CPU while maintaining GPU-accelerated prefill, doubling or quadrupling maximum context length.
+                </p>
+                <a href="../static/pdf/ECE6950_TermPaper_ji97_final.pdf" class="project-link">
+                    <img loading="lazy" src="../static/img/cpugpu3.png" alt="CPU-GPU Hybrid" class="w-full max-w-lg rounded-lg">
+                </a>
+                <div class="flex flex-wrap gap-2 mt-5">
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">Deep Learning</span>
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">ML Systems</span>
+                </div>
+            </div>
+
+            <!-- BlueTape -->
+            <div id="bluetape" class="project-detail">
+                <p class="leading-relaxed mb-4">
+                    A real-time, chemical-specific monitoring platform bringing awareness to chemical drift. Currently piloting with BlueWhite.
+                </p>
+                <p class="leading-relaxed mb-6 font-medium">
+                    First place winner of MindState Ideation Competition.
+                </p>
+                <a href="https://www.figma.com/proto/VRRcborec02ikxnv41YJCJ/BlueTape-Pitch?node-id=1-2&p=f&t=tRTMgRJ30YW2UeMB-1&scaling=contain&content-scaling=fixed&page-id=0%3A1" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <img loading="lazy" src="../static/img/blue-tape.png" alt="BlueTape" class="w-full max-w-lg rounded-lg">
+                </a>
+                <div class="flex flex-wrap gap-2 mt-5">
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">AgTech</span>
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">Product Design</span>
+                </div>
+            </div>
+
+            <!-- J&J -->
+            <div id="jnj" class="project-detail">
+                <p class="leading-relaxed mb-6">
+                    Benchmarking and optimization framework for GROMACS molecular dynamics simulations using NVIDIA MPS. Achieved 30% throughput improvement for simulations ranging from 6k to 12M atoms.
+                </p>
+                <img loading="lazy" src="../static/img/jnj.png" alt="J&J" class="w-full max-w-lg rounded-lg">
+                <div class="flex flex-wrap gap-2 mt-5">
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">NVIDIA GROMACS</span>
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">Drug Discovery</span>
+                </div>
+            </div>
+
+            <!-- Heart Murmur -->
+            <div id="heartmurmur" class="project-detail">
+                <p class="leading-relaxed mb-6">
+                    ML system for detecting heart murmurs in phonocardiogram recordings, optimized for resource-constrained healthcare settings. Achieved 86.67% recall with 96.03% precision using MFCC-based feature extraction.
+                </p>
+                <a href="../static/pdf/Group_4_MLinHealthProjectFinalReport.pdf" class="project-link">
+                    <img loading="lazy" src="../static/img/heart_murmur.png" alt="Heart Murmur Detection" class="w-full max-w-lg rounded-lg">
+                </a>
+                <div class="flex flex-wrap gap-2 mt-5">
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">Machine Learning</span>
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">Signal Processing</span>
+                </div>
+            </div>
+
+            <!-- DNN Primitives -->
+            <div id="dnn" class="project-detail">
+                <p class="leading-relaxed mb-6">
+                    TVM-based implementation of deep learning primitives (1D Conv, GEMM, 2D Depthwise) with hardware-specific optimizations. Achieved 220% speedup over baseline for CPU Conv through tiling, vectorization, and memory hierarchy optimizations.
+                </p>
+                <img loading="lazy" src="../static/img/tvm.png" alt="TVM" class="w-full max-w-lg rounded-lg">
+                <div class="flex flex-wrap gap-2 mt-5">
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">TVM</span>
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">Deep Learning</span>
+                </div>
+            </div>
+
+            <!-- TinyConv -->
+            <div id="tinyconv" class="project-detail">
+                <p class="leading-relaxed mb-6">
+                    Hardware-optimized speech recognition for resource-constrained devices. Achieved 75% parameter reduction and 18% runtime improvement while maintaining 85% accuracy through structured pruning and quantization-aware training.
+                </p>
+                <img loading="lazy" src="../static/img/tinyconv3.png" alt="TinyConv" class="w-full max-w-lg rounded-lg">
+                <div class="flex flex-wrap gap-2 mt-5">
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">TinyML</span>
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">Quantization</span>
+                </div>
+            </div>
+
+            <!-- JournalAI -->
+            <div id="journalai" class="project-detail">
+                <p class="leading-relaxed mb-6 font-medium">
+                    1st place at LlamaHack, a 100-person Cornell Tech hackathon open to all Ivy League students.
+                </p>
+                <a href="https://devpost.com/software/journal-ai" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <img loading="lazy" src="../static/img/llamahack.png" alt="JournalAI" class="w-full max-w-lg rounded-lg">
+                </a>
+                <div class="flex flex-wrap gap-2 mt-5">
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">RAG</span>
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">Python</span>
+                </div>
+            </div>
+
+            <!-- MiniTorch -->
+            <div id="minitorch" class="project-detail">
+                <p class="leading-relaxed mb-6">
+                    A DIY teaching library for ML engineers to learn about deep learning internals. Pure Python re-implementation of the Torch API designed to be simple, easy-to-read, tested, and incremental.
+                </p>
+                <a href="https://minitorch.github.io" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <img loading="lazy" src="../static/img/minitorch.png" alt="MiniTorch" class="w-full max-w-lg rounded-lg">
+                </a>
+                <div class="flex flex-wrap gap-2 mt-5">
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">PyTorch</span>
+                    <span class="tag px-2 py-1 bg-deep-red/10 text-deep-red rounded">Education</span>
+                </div>
+            </div>
+        </div>
 
         <!-- Footer -->
-        <div class="col-start-1 row-start-3 mb-4">
+        <div class="md:col-start-1 md:row-start-3 mb-4 mt-8 md:mt-0">
             <p class="text-sm text-dark-red whitespace-nowrap">
                 * Its like coffee with a y
             </p>
         </div>
     </main>
+
+    <script>
+        const mainEl = document.querySelector('main');
+        const projectsList = document.getElementById('projects-list');
+        const projectItems = document.querySelectorAll('.project-item');
+        const breadcrumb = document.querySelector('.project-breadcrumb');
+        const projectsBack = document.getElementById('projects-back');
+        const focusTitle = document.getElementById('focus-title');
+        
+        // Set item indices for staggered animations
+        projectItems.forEach((item, index) => {
+            item.style.setProperty('--item-index', index);
+        });
+        
+        // Enter focus mode
+        function enterFocusMode(selectedItem) {
+            const projectId = selectedItem.dataset.project;
+            const projectName = selectedItem.textContent.trim();
+            
+            // Update focus title and show breadcrumb
+            focusTitle.textContent = projectName;
+            breadcrumb.classList.add('visible');
+            
+            // Add focus mode to containers
+            mainEl.classList.add('focus-mode');
+            projectsList.classList.add('focus-mode');
+            
+            // Hide all items except selected, mark selected as focused
+            projectItems.forEach(item => {
+                item.classList.remove('active');
+                if (item === selectedItem) {
+                    item.classList.add('focused');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+            
+            // Show project detail
+            document.querySelectorAll('.project-detail').forEach(el => el.classList.remove('active'));
+            document.getElementById(projectId).classList.add('active');
+        }
+        
+        // Exit focus mode
+        function exitFocusMode() {
+            breadcrumb.classList.remove('visible');
+            mainEl.classList.remove('focus-mode');
+            projectsList.classList.remove('focus-mode');
+            
+            projectItems.forEach(item => {
+                item.classList.remove('hidden', 'focused');
+            });
+        }
+        
+        // Project click handler
+        projectItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // If already in focus mode, just switch projects
+                if (projectsList.classList.contains('focus-mode')) {
+                    // Switch to different project
+                    const projectId = this.dataset.project;
+                    const name = this.textContent.trim();
+                    focusTitle.textContent = name;
+                    
+                    projectItems.forEach(el => {
+                        el.classList.remove('focused', 'hidden');
+                        if (el === this) {
+                            el.classList.add('focused');
+                        } else {
+                            el.classList.add('hidden');
+                        }
+                    });
+                    
+                    document.querySelectorAll('.project-detail').forEach(el => el.classList.remove('active'));
+                    document.getElementById(projectId).classList.add('active');
+                } else {
+                    enterFocusMode(this);
+                }
+            });
+        });
+        
+        // Clicking "projects" in breadcrumb exits focus mode
+        projectsBack.addEventListener('click', exitFocusMode);
+    </script>
 </body>
-</html> 
+</html>
