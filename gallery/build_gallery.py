@@ -15,10 +15,12 @@ ASSETS = ROOT / "photos"
 START = "                <!-- gallery photos:start -->"
 END = "                <!-- gallery photos:end -->"
 SIZES = {
-    "single": "(min-width: 768px) calc(15vw - 11.25px), "
-    "(min-width: 640px) calc(30.56vw - 10px), calc(45.83vw - 7.5px)",
-    "double": "(min-width: 768px) calc(30vw - 7.5px), "
-    "(min-width: 640px) calc(61.11vw - 5px), 91.67vw",
+    "single": "(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), "
+    "(min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)",
+    "double": "(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), "
+    "(min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)",
+    "feature": "(min-width: 1112px) 534px, (min-width: 640px) calc((100vw - 44px) / 2), "
+    "calc(100vw - 32px)",
 }
 
 
@@ -42,21 +44,24 @@ def encode_photo(source, name):
 
 def render_photo(photo, first):
     name = photo["name"]
-    layout = photo.get("layout", "")
     alt = escape(photo.get("alt", "Tovah"), quote=True)
-    sizes = SIZES["double" if layout else "single"]
     small = ASSETS / f"{name}-480.webp"
     large_thumb = ASSETS / f"{name}-960.webp"
     with Image.open(small) as image:
         width, height = image.size
+    if photo.get("feature"):
+        layout = "feature-portrait" if height > width else "feature-landscape"
+        sizes = SIZES["feature"]
+    else:
+        layout = photo.get("layout", "wide" if width > height else "tall" if width / height < .8 else "tile")
+        sizes = SIZES["double" if layout == "wide" else "single"]
     srcset = f"photos/{small.name} {width}w"
     if large_thumb.exists():
         with Image.open(large_thumb) as image:
             srcset += f", photos/{large_thumb.name} {image.width}w"
     priority = 'loading="eager" fetchpriority="high"' if first else 'loading="lazy"'
-    classes = f"gallery-item {layout}" if layout else "gallery-item"
-    return f"""                <li class="{classes}">
-                    <a href="photos/{name}-large.webp">
+    return f"""                <li class="gallery-item gallery-item--{layout}">
+                    <a href="photos/{name}-large.webp" data-photo="{name}">
                         <img src="photos/{small.name}" srcset="{srcset}"
                              sizes="{sizes}"
                              width="{width}" height="{height}" alt="{alt}" class="gallery-img"
