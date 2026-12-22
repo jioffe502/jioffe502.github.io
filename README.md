@@ -22,3 +22,8 @@ Photos are sized by aspect ratio by default. Add `"feature": true` for a
 larger spread, or set `"layout"` to `"tile"`, `"tall"`, or `"wide"`.
 The deployed site serves the generated files directly; GitHub Pages does not
 need Python or an extra build step.
+## Analytics
+
+The [GoatCounter dashboard](https://ioffe.goatcounter.com/) shows page views for the home page, gallery, projects, writings, and individual articles. Click events show which navigation, outbound links, and article links people use. An article page view means it was opened, not that it was read to the end. The gallery reports page views, not individual photo opens.
+
+When adding a page, include the same GoatCounter script and give the page a descriptive title. For links worth tracking, use a stable `data-goatcounter-click` ID and a readable `data-goatcounter-title`. GoatCounter skips visits from localhost by default.
