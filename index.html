@@ -80,7 +80,12 @@
             align-self: end;
         }
 
-        @media (min-width: 768px) {
+        .home-bio {
+            font-size: 1.125rem;
+            line-height: 1.75rem;
+        }
+
+        @media (min-width: 36rem) and (min-aspect-ratio: 4/3) {
             .home-layout {
                 grid-template: auto 1fr auto / repeat(2, minmax(0, 1fr));
                 gap: .5rem 0;
@@ -92,11 +97,17 @@
                 grid-area: 1 / 2 / -1;
                 display: grid;
                 grid-template-rows: minmax(0, 7fr) auto minmax(0, 3fr);
-                width: 88%;
+                width: min(100%, max(88%, 17rem));
+                font-size: clamp(1rem, 3.8dvh, 1.125rem);
+                line-height: clamp(1.25rem, 5dvh, 1.75rem);
             }
 
             .home-bio > div {
                 grid-row: 2;
+            }
+
+            .home-bio p:not(:last-child) {
+                margin-bottom: clamp(.5rem, 3dvh - .5rem, 1rem);
             }
 
             .home-footnote {
@@ -146,7 +157,7 @@
             </ul>
         </div>
 
-        <div class="home-bio text-deep-red text-lg max-w-prose">
+        <div class="home-bio text-deep-red max-w-prose">
             <div>
                 <p class="mb-4">
                     I'm a software engineer at NVIDIA building GPU-accelerated document extraction and retrieval for LLM applications.
