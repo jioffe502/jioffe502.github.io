@@ -32,10 +32,10 @@
     </header>
     <main>
         <div class="gallery-intro">
-            <p class="gallery-kicker">The photo gallery</p>
-            <h1>Tovah<span>.</span></h1>
+            <p>When I'm not coding, you can find me taking photos of my dog.</p>
+            <h1 id="gallery-title">photos of my dog_Tova</h1>
         </div>
-        <section class="gallery-grid" aria-label="Photos of Tovah">
+        <section class="gallery-grid" aria-labelledby="gallery-title">
             <ul class="gallery" role="list">
                 <!-- gallery photos:start -->
                 <li class="gallery-item gallery-item--feature-portrait">
@@ -499,15 +499,13 @@
         <div class="lightbox-stage">
             <img class="lightbox-image" alt="" draggable="false">
         </div>
-        <div class="lightbox-controls">
-            <button class="lightbox-button lightbox-prev" type="button" aria-label="Previous photo">
-                <span aria-hidden="true">←</span>
-            </button>
-            <p class="lightbox-count" aria-live="polite"></p>
-            <button class="lightbox-button lightbox-next" type="button" aria-label="Next photo">
-                <span aria-hidden="true">→</span>
-            </button>
-        </div>
+        <button class="lightbox-button lightbox-prev" type="button" aria-label="Previous photo">
+            <span aria-hidden="true">‹</span>
+        </button>
+        <button class="lightbox-button lightbox-next" type="button" aria-label="Next photo">
+            <span aria-hidden="true">›</span>
+        </button>
+        <p class="lightbox-status" aria-live="polite"></p>
     </dialog>
     <script src="gallery.js" defer></script>
     

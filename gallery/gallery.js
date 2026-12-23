@@ -3,15 +3,12 @@ function enhanceGallery(gallery, dialog) {
     const indices = new Map(links.map((link, index) => [link.dataset.photo, index]));
     const picture = dialog.querySelector(".lightbox-image");
     const stage = dialog.querySelector(".lightbox-stage");
-    const count = dialog.querySelector(".lightbox-count");
+    const status = dialog.querySelector(".lightbox-status");
     const [close, prev, next] = dialog.querySelectorAll(".lightbox-button");
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const shift = (index, direction) => (index + direction + links.length) % links.length;
     let active = -1;
-    let requested = -1;
     let opener;
     let preloaded = new Map();
-    let animating;
     let closing = false;
     let touchStart;
     let swiped = false;
@@ -36,25 +33,21 @@ function enhanceGallery(gallery, dialog) {
         picture.style.setProperty("--photo-ratio", picture.width / picture.height);
         picture.alt = thumb.alt;
         picture.src = thumb.currentSrc || thumb.src;
-        count.textContent = `${index + 1} / ${links.length}`;
+        status.textContent = `Photo ${index + 1} of ${links.length}: ${thumb.alt}`;
         if (!dialog.open) dialog.showModal();
 
         const full = loadPhoto(index, "high");
         const neighbors = new Set([shift(index, -1), shift(index, 1)]);
         neighbors.delete(index);
         preloaded = new Map([...neighbors].map(neighbor => [neighbor, loadPhoto(neighbor, "low")]));
-        const transition = animating;
-        full.decode().then(async () => {
-            if (transition) await transition.finished;
+        full.decode().then(() => {
             if (dialog.open && active === index) picture.src = full.src;
         }).catch(() => {});
     }
 
-    function sync(animate = false) {
+    function sync() {
         const index = indices.get(location.hash.slice(1)) ?? -1;
-        if (index === requested) return;
-        requested = index;
-        animating?.skipTransition();
+        if (index === active) return;
         if (index === -1) {
             const restoreFocus = opener || links[active];
             if (dialog.open) dialog.close();
@@ -63,25 +56,7 @@ function enhanceGallery(gallery, dialog) {
             active = -1;
             restoreFocus?.focus({ preventScroll: Boolean(opener) });
             opener = null;
-        } else if (animate && !dialog.open && document.startViewTransition && !reducedMotion.matches) {
-            const thumb = links[index].querySelector("img");
-            thumb.style.viewTransitionName = "gallery-photo";
-            const transition = document.startViewTransition(() => {
-                thumb.style.viewTransitionName = "";
-                if (requested !== index) return;
-                picture.style.viewTransitionName = "gallery-photo";
-                showPhoto(index);
-            });
-            animating = transition;
-            transition.ready.catch(() => {});
-            transition.finished.finally(() => {
-                if (animating === transition) {
-                    picture.style.viewTransitionName = "";
-                    animating = null;
-                }
-            });
         } else {
-            picture.style.viewTransitionName = "";
             showPhoto(index);
         }
     }
@@ -110,10 +85,10 @@ function enhanceGallery(gallery, dialog) {
         if (!link || event.defaultPrevented || event.button !== 0 ||
             event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        if (requested !== -1) return;
+        if (active !== -1) return;
         opener = link;
         history.pushState({ ...history.state, galleryViewer: true }, "", "#" + link.dataset.photo);
-        sync(true);
+        sync();
     });
 
     close.addEventListener("click", dismiss);

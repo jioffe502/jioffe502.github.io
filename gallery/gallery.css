@@ -2,10 +2,11 @@
     --cream: #e4e4d5;
     --rust: #8c3c23;
     --golden: #f4c16c;
-    --ink: #30231d;
-    color: var(--ink);
+    --deep-red: #9b3823;
+    color: var(--deep-red);
     background: var(--cream);
-    font-family: system-ui, sans-serif;
+    font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+        "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
 * { box-sizing: border-box; }
@@ -30,27 +31,21 @@
 .gallery-home:hover { text-decoration: underline; }
 
 .gallery-intro {
-    padding: clamp(24px, 5vw, 64px) 0 24px;
+    padding: 24px 0 20px;
 }
 
-.gallery-kicker {
-    margin: 0 0 6px;
-    color: var(--rust);
-    font-size: .75rem;
-    font-weight: 700;
-    letter-spacing: .18em;
-    text-transform: uppercase;
+.gallery-intro p {
+    margin: 0 0 8px;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
 }
 
 .gallery-intro h1 {
     margin: 0;
-    font-size: clamp(3.5rem, 9vw, 7rem);
-    font-weight: 700;
-    line-height: .96;
-    letter-spacing: -.07em;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.75rem;
 }
-
-.gallery-intro h1 span { color: var(--rust); }
 
 .gallery-grid { container-type: inline-size; }
 
@@ -117,7 +112,7 @@
     max-width: none;
     max-height: none;
     margin: 0;
-    padding: 8px 16px;
+    padding: 44px 16px;
     border: 0;
     background: transparent;
     color: var(--cream);
@@ -126,12 +121,11 @@
 
 .lightbox[open] {
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    gap: 8px;
+    grid-template-rows: minmax(0, 1fr);
 }
 
 html:has(.lightbox[open]) { overflow: hidden; }
-.lightbox::backdrop { background: #261c17f5; }
+.lightbox::backdrop { background: #141414f7; }
 
 .lightbox-stage {
     display: flex;
@@ -152,38 +146,55 @@ html:has(.lightbox[open]) { overflow: hidden; }
     object-fit: contain;
 }
 
-.lightbox-controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-}
-
-.lightbox-count {
-    min-width: 4.5em;
-    margin: 0;
-    font-size: .875rem;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
+.lightbox-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
 }
 
 .lightbox-button {
+    position: absolute;
     display: grid;
     width: 44px;
     height: 44px;
     place-items: center;
     padding: 0;
-    border: 1px solid #e4e4d566;
-    border-radius: 50%;
+    border: 0;
+    border-radius: 4px;
     background: transparent;
     color: inherit;
     font: inherit;
-    font-size: 1.5rem;
+    font-size: 1.375rem;
+    line-height: 1;
+    opacity: .65;
     cursor: pointer;
 }
 
-.lightbox-button:hover { border-color: var(--golden); }
+.lightbox-button:hover, .lightbox-button:focus-visible { opacity: 1; }
 .lightbox-button:focus-visible { outline: 2px solid var(--golden); }
-.lightbox-close { justify-self: end; }
+.lightbox-close { top: 0; right: 4px; }
+.lightbox-prev { bottom: 0; right: calc(50% + 4px); }
+.lightbox-next { bottom: 0; left: calc(50% + 4px); }
 
-::view-transition-group(gallery-photo) { animation-duration: 260ms; }
+@media (min-width: 640px) {
+    .lightbox { padding-inline: 56px; }
+    .lightbox-prev, .lightbox-next { top: calc(50% - 22px); bottom: auto; }
+    .lightbox-prev { left: 4px; right: auto; }
+    .lightbox-next { right: 4px; left: auto; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .lightbox-prev:not(:hover):not(:focus-visible),
+    .lightbox-next:not(:hover):not(:focus-visible) { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .lightbox[open] .lightbox-image { animation: lightbox-in 150ms ease-out; }
+    .lightbox-button { transition: opacity 120ms ease-out; }
+}
+
+@keyframes lightbox-in {
+    from { opacity: 0; transform: scale(.98); }
+}
