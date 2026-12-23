@@ -1,9 +1,31 @@
 # jioffe502.github.io
 
-Welcome to my personal website
+Welcome to my personal website.
 
+## Adding a gallery photo
+
+Install Pillow once with `python3 -m pip install Pillow` in your Python
+environment. From the repo root, run:
+
+```sh
+python3 gallery/build_gallery.py ~/Pictures/new-photo.jpg --alt "Tovah asleep on the couch"
+```
+
+This appends the photo, creates responsive WebP thumbnails and a larger
+click-through image without EXIF/GPS metadata, and updates the gallery HTML.
+Commit the updated `gallery/gallery.html`, `gallery/photos.json`, and new
+files in `gallery/photos/`. Keep the original photo outside the repository.
+
+To change a photo's alternative text or reorder photos, edit
+`gallery/photos.json` and run `python3 gallery/build_gallery.py` again.
+The generator groups photos into small clusters. Adding a photo only
+rearranges the last cluster. To re-roll the entire arrangement, run
+`python3 gallery/build_gallery.py --shuffle` and commit the updated manifest
+and HTML. The manifest's seed makes the new layout reproducible.
+The deployed site serves the generated files directly; GitHub Pages does not
+need Python or an extra build step.
 ## Analytics
 
-The [GoatCounter dashboard](https://ioffe.goatcounter.com/) shows page views for the home page, gallery, projects, writings, and individual articles. Click events show which navigation, outbound links, and article links people use. An article page view means it was opened, not that it was read to the end. The gallery has no photo-opening interaction, so it reports gallery page views rather than individual photo views.
+The [GoatCounter dashboard](https://ioffe.goatcounter.com/) shows page views for the home page, gallery, projects, writings, and individual articles. Click events show which navigation, outbound links, and article links people use. An article page view means it was opened, not that it was read to the end. The gallery reports page views, not individual photo opens.
 
 When adding a page, include the same GoatCounter script and give the page a descriptive title. For links worth tracking, use a stable `data-goatcounter-click` ID and a readable `data-goatcounter-title`. GoatCounter skips visits from localhost by default.
