@@ -1,29 +1,31 @@
+const wall = document.querySelector(".gallery-wall");
+const desktopPointer = matchMedia("(hover: hover) and (pointer: fine)");
+
+wall.addEventListener("wheel", event => {
+    if (!desktopPointer.matches || !event.cancelable || event.ctrlKey || event.shiftKey ||
+        Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+
+    const limit = wall.scrollWidth - wall.clientWidth;
+    const step = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? wall.clientWidth : 1;
+    const left = Math.max(0, Math.min(limit, wall.scrollLeft + event.deltaY * step));
+    if (left === wall.scrollLeft) return;
+    event.preventDefault();
+    wall.scrollLeft = left;
+}, { passive: false });
+
 function enhanceGallery(gallery, dialog) {
     const links = [...gallery.querySelectorAll("a[data-photo]")];
     const indices = new Map(links.map((link, index) => [link.dataset.photo, index]));
     const picture = dialog.querySelector(".lightbox-image");
     const stage = dialog.querySelector(".lightbox-stage");
     const status = dialog.querySelector(".lightbox-status");
-    const [close, prev, next] = dialog.querySelectorAll(".lightbox-button");
+    const close = dialog.querySelector(".lightbox-close");
     const shift = (index, direction) => (index + direction + links.length) % links.length;
     let active = -1;
     let opener;
-    let preloaded = new Map();
     let closing = false;
     let touchStart;
     let swiped = false;
-
-    function loadPhoto(index, priority) {
-        const pending = preloaded.get(index);
-        if (pending) {
-            if (priority === "high") pending.fetchPriority = priority;
-            return pending;
-        }
-        const image = new Image();
-        image.fetchPriority = priority;
-        image.src = links[index].href;
-        return image;
-    }
 
     function showPhoto(index) {
         active = index;
@@ -36,10 +38,9 @@ function enhanceGallery(gallery, dialog) {
         status.textContent = `Photo ${index + 1} of ${links.length}: ${thumb.alt}`;
         if (!dialog.open) dialog.showModal();
 
-        const full = loadPhoto(index, "high");
-        const neighbors = new Set([shift(index, -1), shift(index, 1)]);
-        neighbors.delete(index);
-        preloaded = new Map([...neighbors].map(neighbor => [neighbor, loadPhoto(neighbor, "low")]));
+        const full = new Image();
+        full.fetchPriority = "high";
+        full.src = links[index].href;
         full.decode().then(() => {
             if (dialog.open && active === index) picture.src = full.src;
         }).catch(() => {});
@@ -52,7 +53,6 @@ function enhanceGallery(gallery, dialog) {
             const restoreFocus = opener || links[active];
             if (dialog.open) dialog.close();
             picture.removeAttribute("src");
-            preloaded.clear();
             active = -1;
             restoreFocus?.focus({ preventScroll: Boolean(opener) });
             opener = null;
@@ -92,8 +92,6 @@ function enhanceGallery(gallery, dialog) {
     });
 
     close.addEventListener("click", dismiss);
-    prev.addEventListener("click", () => move(-1));
-    next.addEventListener("click", () => move(1));
     dialog.addEventListener("click", event => {
         if (!swiped && (event.target === dialog || event.target === stage)) dismiss();
     });
@@ -102,16 +100,8 @@ function enhanceGallery(gallery, dialog) {
         dismiss();
     });
     dialog.addEventListener("keydown", event => {
-        if (event.key === "Tab") {
-            if (event.shiftKey && document.activeElement === close) {
-                event.preventDefault();
-                next.focus();
-            } else if (!event.shiftKey && document.activeElement === next) {
-                event.preventDefault();
-                close.focus();
-            }
-        } else if (!event.altKey && !event.ctrlKey && !event.metaKey &&
-                   (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+        if (!event.altKey && !event.ctrlKey && !event.metaKey &&
+            (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
             event.preventDefault();
             move(event.key === "ArrowLeft" ? -1 : 1);
         }

@@ -32,16 +32,16 @@
     </header>
     <main>
         <div class="gallery-intro">
-            <p>When I'm not coding, you can find me taking photos of my dog.</p>
-            <h1 id="gallery-title">photos of my dog_Tova</h1>
+            <h1 id="gallery-title">When I'm not coding, you can find me taking photos of my <strong>dog_tova</strong></h1>
+            <p id="gallery-hint" class="gallery-hint">Explore the wall <span aria-hidden="true">→</span></p>
         </div>
-        <section class="gallery-grid" aria-labelledby="gallery-title">
+        <section class="gallery-wall" tabindex="0" aria-labelledby="gallery-title" aria-describedby="gallery-hint">
             <ul class="gallery" role="list">
                 <!-- gallery photos:start -->
                 <li class="gallery-item gallery-item--feature-portrait">
                     <a href="photos/IMG_0001-large.webp" data-photo="IMG_0001">
                         <img src="photos/IMG_0001-480.webp" srcset="photos/IMG_0001-480.webp 480w, photos/IMG_0001-960.webp 960w"
-                             sizes="(min-width: 1112px) 534px, (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(172px, 56vw, 286px)"
                              width="480" height="640" alt="Tovah in a blue cap at the dinner table" class="gallery-img"
                              loading="eager" fetchpriority="high" decoding="async">
                     </a>
@@ -49,7 +49,7 @@
                 <li class="gallery-item gallery-item--feature-landscape">
                     <a href="photos/IMG_7840-large.webp" data-photo="IMG_7840">
                         <img src="photos/IMG_7840-480.webp" srcset="photos/IMG_7840-480.webp 480w, photos/IMG_7840-960.webp 960w"
-                             sizes="(min-width: 1112px) 534px, (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(218px, 63vw, 380px)"
                              width="480" height="360" alt="Tovah sitting next to a woman at a café table" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -57,7 +57,7 @@
                 <li class="gallery-item gallery-item--wide">
                     <a href="photos/IMG_2917-large.webp" data-photo="IMG_2917">
                         <img src="photos/IMG_2917-480.webp" srcset="photos/IMG_2917-480.webp 480w, photos/IMG_2917-960.webp 960w"
-                             sizes="(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(188px, 61vw, 330px)"
                              width="480" height="360" alt="Tovah stretched out on the couch between two people" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -65,7 +65,7 @@
                 <li class="gallery-item gallery-item--wide">
                     <a href="photos/IMG_3754-large.webp" data-photo="IMG_3754">
                         <img src="photos/IMG_3754-480.webp" srcset="photos/IMG_3754-480.webp 480w, photos/IMG_3754-960.webp 960w"
-                             sizes="(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(188px, 61vw, 330px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -73,7 +73,7 @@
                 <li class="gallery-item gallery-item--tile">
                     <a href="photos/IMG_3745-large.webp" data-photo="IMG_3745">
                         <img src="photos/IMG_3745-480.webp" srcset="photos/IMG_3745-480.webp 480w, photos/IMG_3745-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(126px, 39vw, 172px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -81,7 +81,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_3708-large.webp" data-photo="IMG_3708">
                         <img src="photos/IMG_3708-480.webp" srcset="photos/IMG_3708-480.webp 480w, photos/IMG_3708-960.webp 832w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="1038" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -89,7 +89,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_3632-large.webp" data-photo="IMG_3632">
                         <img src="photos/IMG_3632-480.webp" srcset="photos/IMG_3632-480.webp 480w, photos/IMG_3632-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -97,7 +97,7 @@
                 <li class="gallery-item gallery-item--tile">
                     <a href="photos/IMG_3625-large.webp" data-photo="IMG_3625">
                         <img src="photos/IMG_3625-480.webp" srcset="photos/IMG_3625-480.webp 480w, photos/IMG_3625-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(126px, 39vw, 172px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -105,7 +105,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_0710-large.webp" data-photo="IMG_0710">
                         <img src="photos/IMG_0710-480.webp" srcset="photos/IMG_0710-480.webp 480w, photos/IMG_0710-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -113,7 +113,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_3264-large.webp" data-photo="IMG_3264">
                         <img src="photos/IMG_3264-480.webp" srcset="photos/IMG_3264-480.webp 480w, photos/IMG_3264-960.webp 832w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="1038" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -121,7 +121,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_2723-large.webp" data-photo="IMG_2723">
                         <img src="photos/IMG_2723-480.webp" srcset="photos/IMG_2723-480.webp 480w, photos/IMG_2723-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -129,7 +129,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_2717-large.webp" data-photo="IMG_2717">
                         <img src="photos/IMG_2717-480.webp" srcset="photos/IMG_2717-480.webp 480w, photos/IMG_2717-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -137,7 +137,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_2971-large.webp" data-photo="IMG_2971">
                         <img src="photos/IMG_2971-480.webp" srcset="photos/IMG_2971-480.webp 480w, photos/IMG_2971-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -145,7 +145,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_1594-large.webp" data-photo="IMG_1594">
                         <img src="photos/IMG_1594-480.webp" srcset="photos/IMG_1594-480.webp 480w, photos/IMG_1594-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -153,7 +153,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_9247-large.webp" data-photo="IMG_9247">
                         <img src="photos/IMG_9247-480.webp" srcset="photos/IMG_9247-480.webp 480w, photos/IMG_9247-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -161,7 +161,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_8946-large.webp" data-photo="IMG_8946">
                         <img src="photos/IMG_8946-480.webp" srcset="photos/IMG_8946-480.webp 480w, photos/IMG_8946-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -169,7 +169,7 @@
                 <li class="gallery-item gallery-item--wide">
                     <a href="photos/IMG_0004-large.webp" data-photo="IMG_0004">
                         <img src="photos/IMG_0004-480.webp" srcset="photos/IMG_0004-480.webp 480w, photos/IMG_0004-960.webp 960w"
-                             sizes="(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(188px, 61vw, 330px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -177,7 +177,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_8882-large.webp" data-photo="IMG_8882">
                         <img src="photos/IMG_8882-480.webp" srcset="photos/IMG_8882-480.webp 480w, photos/IMG_8882-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -185,7 +185,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_8871-large.webp" data-photo="IMG_8871">
                         <img src="photos/IMG_8871-480.webp" srcset="photos/IMG_8871-480.webp 480w, photos/IMG_8871-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -193,7 +193,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_8818-large.webp" data-photo="IMG_8818">
                         <img src="photos/IMG_8818-480.webp" srcset="photos/IMG_8818-480.webp 480w, photos/IMG_8818-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -201,7 +201,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_6999-large.webp" data-photo="IMG_6999">
                         <img src="photos/IMG_6999-480.webp" srcset="photos/IMG_6999-480.webp 480w, photos/IMG_6999-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -209,7 +209,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_7390-large.webp" data-photo="IMG_7390">
                         <img src="photos/IMG_7390-480.webp" srcset="photos/IMG_7390-480.webp 480w, photos/IMG_7390-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -217,7 +217,7 @@
                 <li class="gallery-item gallery-item--wide">
                     <a href="photos/IMG_3643-large.webp" data-photo="IMG_3643">
                         <img src="photos/IMG_3643-480.webp" srcset="photos/IMG_3643-480.webp 480w, photos/IMG_3643-960.webp 960w"
-                             sizes="(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(188px, 61vw, 330px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -225,7 +225,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_7180-large.webp" data-photo="IMG_7180">
                         <img src="photos/IMG_7180-480.webp" srcset="photos/IMG_7180-480.webp 480w, photos/IMG_7180-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -233,7 +233,7 @@
                 <li class="gallery-item gallery-item--tile">
                     <a href="photos/IMG_7178-large.webp" data-photo="IMG_7178">
                         <img src="photos/IMG_7178-480.webp" srcset="photos/IMG_7178-480.webp 480w, photos/IMG_7178-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(126px, 39vw, 172px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -241,7 +241,7 @@
                 <li class="gallery-item gallery-item--wide">
                     <a href="photos/IMG_6529-large.webp" data-photo="IMG_6529">
                         <img src="photos/IMG_6529-480.webp" srcset="photos/IMG_6529-480.webp 480w, photos/IMG_6529-960.webp 960w"
-                             sizes="(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(188px, 61vw, 330px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -249,7 +249,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_5818-large.webp" data-photo="IMG_5818">
                         <img src="photos/IMG_5818-480.webp" srcset="photos/IMG_5818-480.webp 480w, photos/IMG_5818-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -257,7 +257,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_5721-large.webp" data-photo="IMG_5721">
                         <img src="photos/IMG_5721-480.webp" srcset="photos/IMG_5721-480.webp 480w, photos/IMG_5721-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -265,7 +265,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_5718-large.webp" data-photo="IMG_5718">
                         <img src="photos/IMG_5718-480.webp" srcset="photos/IMG_5718-480.webp 480w, photos/IMG_5718-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -273,7 +273,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_0297-large.webp" data-photo="IMG_0297">
                         <img src="photos/IMG_0297-480.webp" srcset="photos/IMG_0297-480.webp 480w, photos/IMG_0297-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -281,7 +281,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_5085-large.webp" data-photo="IMG_5085">
                         <img src="photos/IMG_5085-480.webp" srcset="photos/IMG_5085-480.webp 480w, photos/IMG_5085-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -289,7 +289,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_5039-large.webp" data-photo="IMG_5039">
                         <img src="photos/IMG_5039-480.webp" srcset="photos/IMG_5039-480.webp 480w, photos/IMG_5039-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -297,7 +297,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_4873-large.webp" data-photo="IMG_4873">
                         <img src="photos/IMG_4873-480.webp" srcset="photos/IMG_4873-480.webp 480w, photos/IMG_4873-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -305,7 +305,7 @@
                 <li class="gallery-item gallery-item--wide">
                     <a href="photos/IMG_8692-large.webp" data-photo="IMG_8692">
                         <img src="photos/IMG_8692-480.webp" srcset="photos/IMG_8692-480.webp 480w, photos/IMG_8692-960.webp 960w"
-                             sizes="(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(188px, 61vw, 330px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -313,7 +313,7 @@
                 <li class="gallery-item gallery-item--feature-landscape">
                     <a href="photos/IMG_8497-large.webp" data-photo="IMG_8497">
                         <img src="photos/IMG_8497-480.webp" srcset="photos/IMG_8497-480.webp 480w, photos/IMG_8497-960.webp 960w"
-                             sizes="(min-width: 1112px) 534px, (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(218px, 63vw, 380px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -321,7 +321,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_1167-large.webp" data-photo="IMG_1167">
                         <img src="photos/IMG_1167-480.webp" srcset="photos/IMG_1167-480.webp 480w, photos/IMG_1167-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -329,7 +329,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_1156-large.webp" data-photo="IMG_1156">
                         <img src="photos/IMG_1156-480.webp" srcset="photos/IMG_1156-480.webp 480w, photos/IMG_1156-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -337,7 +337,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_1141-large.webp" data-photo="IMG_1141">
                         <img src="photos/IMG_1141-480.webp" srcset="photos/IMG_1141-480.webp 480w, photos/IMG_1141-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -345,7 +345,7 @@
                 <li class="gallery-item gallery-item--wide">
                     <a href="photos/IMG_6554-large.webp" data-photo="IMG_6554">
                         <img src="photos/IMG_6554-480.webp" srcset="photos/IMG_6554-480.webp 480w, photos/IMG_6554-960.webp 960w"
-                             sizes="(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(188px, 61vw, 330px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -353,7 +353,7 @@
                 <li class="gallery-item gallery-item--wide">
                     <a href="photos/IMG_0820-large.webp" data-photo="IMG_0820">
                         <img src="photos/IMG_0820-480.webp" srcset="photos/IMG_0820-480.webp 480w, photos/IMG_0820-960.webp 960w"
-                             sizes="(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(188px, 61vw, 330px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -361,7 +361,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_0813-large.webp" data-photo="IMG_0813">
                         <img src="photos/IMG_0813-480.webp" srcset="photos/IMG_0813-480.webp 480w, photos/IMG_0813-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -369,7 +369,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_4326-large.webp" data-photo="IMG_4326">
                         <img src="photos/IMG_4326-480.webp" srcset="photos/IMG_4326-480.webp 480w, photos/IMG_4326-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -377,7 +377,7 @@
                 <li class="gallery-item gallery-item--wide">
                     <a href="photos/IMG_0242-large.webp" data-photo="IMG_0242">
                         <img src="photos/IMG_0242-480.webp" srcset="photos/IMG_0242-480.webp 480w, photos/IMG_0242-960.webp 960w"
-                             sizes="(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(188px, 61vw, 330px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -385,7 +385,7 @@
                 <li class="gallery-item gallery-item--wide">
                     <a href="photos/IMG_9895-large.webp" data-photo="IMG_9895">
                         <img src="photos/IMG_9895-480.webp" srcset="photos/IMG_9895-480.webp 480w, photos/IMG_9895-960.webp 960w"
-                             sizes="(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(188px, 61vw, 330px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -393,7 +393,7 @@
                 <li class="gallery-item gallery-item--feature-landscape">
                     <a href="photos/IMG_3785-large.webp" data-photo="IMG_3785">
                         <img src="photos/IMG_3785-480.webp" srcset="photos/IMG_3785-480.webp 480w, photos/IMG_3785-960.webp 960w"
-                             sizes="(min-width: 1112px) 534px, (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(218px, 63vw, 380px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -401,7 +401,7 @@
                 <li class="gallery-item gallery-item--wide">
                     <a href="photos/IMG_8649-large.webp" data-photo="IMG_8649">
                         <img src="photos/IMG_8649-480.webp" srcset="photos/IMG_8649-480.webp 480w, photos/IMG_8649-960.webp 960w"
-                             sizes="(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(188px, 61vw, 330px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -409,7 +409,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_8165-large.webp" data-photo="IMG_8165">
                         <img src="photos/IMG_8165-480.webp" srcset="photos/IMG_8165-480.webp 480w, photos/IMG_8165-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -417,7 +417,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_8282-large.webp" data-photo="IMG_8282">
                         <img src="photos/IMG_8282-480.webp" srcset="photos/IMG_8282-480.webp 480w, photos/IMG_8282-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -425,7 +425,7 @@
                 <li class="gallery-item gallery-item--feature-portrait">
                     <a href="photos/IMG_7191-large.webp" data-photo="IMG_7191">
                         <img src="photos/IMG_7191-480.webp" srcset="photos/IMG_7191-480.webp 480w, photos/IMG_7191-960.webp 960w"
-                             sizes="(min-width: 1112px) 534px, (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(172px, 56vw, 286px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -433,7 +433,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_6895-large.webp" data-photo="IMG_6895">
                         <img src="photos/IMG_6895-480.webp" srcset="photos/IMG_6895-480.webp 480w, photos/IMG_6895-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -441,7 +441,7 @@
                 <li class="gallery-item gallery-item--tall">
                     <a href="photos/IMG_6815-large.webp" data-photo="IMG_6815">
                         <img src="photos/IMG_6815-480.webp" srcset="photos/IMG_6815-480.webp 480w, photos/IMG_6815-960.webp 960w"
-                             sizes="(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), (min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)"
+                             sizes="clamp(142px, 47vw, 220px)"
                              width="480" height="640" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -449,7 +449,7 @@
                 <li class="gallery-item gallery-item--wide">
                     <a href="photos/IMG_6810-large.webp" data-photo="IMG_6810">
                         <img src="photos/IMG_6810-480.webp" srcset="photos/IMG_6810-480.webp 480w, photos/IMG_6810-960.webp 960w"
-                             sizes="(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(188px, 61vw, 330px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -457,7 +457,7 @@
                 <li class="gallery-item gallery-item--wide">
                     <a href="photos/IMG_6814-large.webp" data-photo="IMG_6814">
                         <img src="photos/IMG_6814-480.webp" srcset="photos/IMG_6814-480.webp 480w, photos/IMG_6814-960.webp 960w"
-                             sizes="(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(188px, 61vw, 330px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -465,7 +465,7 @@
                 <li class="gallery-item gallery-item--wide">
                     <a href="photos/IMG_2684-large.webp" data-photo="IMG_2684">
                         <img src="photos/IMG_2684-480.webp" srcset="photos/IMG_2684-480.webp 480w, photos/IMG_2684-960.webp 960w"
-                             sizes="(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(188px, 61vw, 330px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -473,7 +473,7 @@
                 <li class="gallery-item gallery-item--wide">
                     <a href="photos/IMG_5889-large.webp" data-photo="IMG_5889">
                         <img src="photos/IMG_5889-480.webp" srcset="photos/IMG_5889-480.webp 480w, photos/IMG_5889-960.webp 960w"
-                             sizes="(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(188px, 61vw, 330px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -481,7 +481,7 @@
                 <li class="gallery-item gallery-item--wide">
                     <a href="photos/IMG_5822-large.webp" data-photo="IMG_5822">
                         <img src="photos/IMG_5822-480.webp" srcset="photos/IMG_5822-480.webp 480w, photos/IMG_5822-960.webp 960w"
-                             sizes="(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), (min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)"
+                             sizes="clamp(188px, 61vw, 330px)"
                              width="480" height="360" alt="Tovah" class="gallery-img"
                              loading="lazy" decoding="async">
                     </a>
@@ -493,18 +493,12 @@
     <footer class="gallery-footer">* Its like coffee with a y</footer>
 
     <dialog class="lightbox" aria-label="Photo viewer">
-        <button class="lightbox-button lightbox-close" type="button" aria-label="Close photo" autofocus>
+        <button class="lightbox-close" type="button" aria-label="Close photo" autofocus>
             <span aria-hidden="true">×</span>
         </button>
         <div class="lightbox-stage">
             <img class="lightbox-image" alt="" draggable="false">
         </div>
-        <button class="lightbox-button lightbox-prev" type="button" aria-label="Previous photo">
-            <span aria-hidden="true">‹</span>
-        </button>
-        <button class="lightbox-button lightbox-next" type="button" aria-label="Next photo">
-            <span aria-hidden="true">›</span>
-        </button>
         <p class="lightbox-status" aria-live="polite"></p>
     </dialog>
     <script src="gallery.js" defer></script>

@@ -15,12 +15,11 @@ ASSETS = ROOT / "photos"
 START = "                <!-- gallery photos:start -->"
 END = "                <!-- gallery photos:end -->"
 SIZES = {
-    "single": "(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), "
-    "(min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)",
-    "double": "(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), "
-    "(min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)",
-    "feature": "(min-width: 1112px) 534px, (min-width: 640px) calc((100vw - 44px) / 2), "
-    "calc(100vw - 32px)",
+    "tile": "clamp(126px, 39vw, 172px)",
+    "tall": "clamp(142px, 47vw, 220px)",
+    "wide": "clamp(188px, 61vw, 330px)",
+    "feature-portrait": "clamp(172px, 56vw, 286px)",
+    "feature-landscape": "clamp(218px, 63vw, 380px)",
 }
 
 
@@ -51,10 +50,9 @@ def render_photo(photo, first):
         width, height = image.size
     if photo.get("feature"):
         layout = "feature-portrait" if height > width else "feature-landscape"
-        sizes = SIZES["feature"]
     else:
         layout = photo.get("layout", "wide" if width > height else "tall" if width / height < .8 else "tile")
-        sizes = SIZES["double" if layout == "wide" else "single"]
+    sizes = SIZES[layout]
     srcset = f"photos/{small.name} {width}w"
     if large_thumb.exists():
         with Image.open(large_thumb) as image:
