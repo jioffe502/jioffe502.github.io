@@ -148,3 +148,18 @@ function enhanceGallery(gallery, dialog) {
 const gallery = document.querySelector(".gallery");
 const dialog = document.querySelector(".lightbox");
 if (typeof dialog.showModal === "function") enhanceGallery(gallery, dialog);
+
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver(entries => {
+        for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            target.classList.remove("reveal-pending");
+            observer.unobserve(target);
+        }
+    });
+    for (const cluster of gallery.querySelectorAll(".gallery-cluster")) {
+        if (cluster.getBoundingClientRect().top < innerHeight) continue;
+        cluster.classList.add("reveal-pending");
+        observer.observe(cluster);
+    }
+}

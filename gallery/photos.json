@@ -1,5 +1,6 @@
 {
   "seed": "tovah",
+  "clusters": [3, 2, 3, 2, 3, 3, 2, 2, 2, 2, 2, 3, 2, 3, 2, 3, 3, 2, 3, 2, 2, 2, 3],
   "photos": [
     {"name": "IMG_0001", "alt": "Tovah in a blue cap at the dinner table"},
     {"name": "IMG_7840", "alt": "Tovah sitting next to a woman at a café table"},

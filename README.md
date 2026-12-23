@@ -18,8 +18,8 @@ files in `gallery/photos/`. Keep the original photo outside the repository.
 
 To change a photo's alternative text or reorder photos, edit
 `gallery/photos.json` and run `python3 gallery/build_gallery.py` again.
-New photos get a varied size, offset, and spacing without moving existing
-photos. To re-roll the entire arrangement, run
+The generator groups photos into small clusters. Adding a photo only
+rearranges the last cluster. To re-roll the entire arrangement, run
 `python3 gallery/build_gallery.py --shuffle` and commit the updated manifest
 and HTML. The manifest's seed makes the new layout reproducible.
 The deployed site serves the generated files directly; GitHub Pages does not

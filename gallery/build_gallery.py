@@ -7,7 +7,7 @@ import re
 import secrets
 from html import escape
 from pathlib import Path
-from typing import NamedTuple
+from textwrap import indent
 
 from PIL import Image, ImageOps
 
@@ -18,69 +18,30 @@ PAGE = ROOT / "gallery.html"
 ASSETS = ROOT / "photos"
 START = "                <!-- gallery photos:start -->"
 END = "                <!-- gallery photos:end -->"
-SPAN_CHOICES = (3, 4, 5)
 
 
-class Slot(NamedTuple):
-    column: int
-    span: int
-    offset: int
-    balance: int
-
-    def area(self, row):
-        return f"{row} / {self.column} / auto / span {self.span}"
+def layout_random(seed, name):
+    return random.Random(hashlib.sha256(f"{seed}:{name}".encode()).digest())
 
 
-def available_columns(span, previous, compact, right):
-    if previous and span == previous.span:
-        return []
-    if compact:
-        columns = range(max(2, 6 - span), 8 - span) if right else range(1, min(2, 6 - span) + 1)
-    elif right:
-        columns = range(7, min(13 - span, previous.column + previous.span + 3) + 1)
-    else:
-        columns = range(1, 8 - span)
-    return [column for column in columns if not previous or column != previous.column]
+def group_sizes(photos, seed):
+    sizes = []
+    index = 0
+    while index < len(photos):
+        remaining = len(photos) - index
+        rng = layout_random(seed, photos[index]["name"])
+        size = remaining if remaining <= 3 else 2 if remaining == 4 else rng.choice((2, 3))
+        sizes.append(size)
+        index += size
+    return sizes
 
 
-def has_balanced_partner(slot, compact):
-    return any(
-        abs(slot.balance + span) <= 4 and available_columns(span, slot, compact, right=True)
-        for span in SPAN_CHOICES
-    )
-
-
-def place_photo(name, ratio, index, previous, seed, compact):
-    rng = random.Random(hashlib.sha256(f"{seed}:{compact}:{name}".encode()).digest())
-    right = index % 2 == 1
-    direction = 1 if right else -1
-    balance = previous.balance if previous else 0
-    preferred = 5 if ratio > 1.1 else 3 if ratio < .75 else 4
-    choices = {}
-    for span in SPAN_CHOICES:
-        next_balance = balance + direction * span
-        if right and abs(next_balance) > 4:
-            continue
-        starts = available_columns(span, previous, compact, right)
-        if not right:
-            starts = [
-                column for column in starts
-                if has_balanced_partner(Slot(column, span, 0, next_balance), compact)
-            ]
-        if starts:
-            choices[span] = starts
-
-    span = rng.choices(list(choices), weights=[4 - abs(size - preferred) for size in choices])[0]
-    offset = rng.randrange(0, 13 if compact else 33, 4)
-    return Slot(rng.choice(choices[span]), span, offset, balance + direction * span)
-
-
-def thumbnail_sizes(compact_span, wide_span):
-    capped = (1080 + 24) * wide_span // 12 - 24
+def thumbnail_sizes(compact_span, wide_span, compact_fraction=1, wide_fraction=1):
+    capped = ((1080 + 24) * wide_span / 12 - 24) * wide_fraction
     return (
-        f"(min-width: 1112px) {capped}px, "
-        f"(min-width: 800px) calc((100vw - 8px) * {wide_span} / 12 - 24px), "
-        f"calc((100vw - 16px) * {compact_span} / 6 - 16px)"
+        f"(min-width: 1112px) {capped:g}px, "
+        f"(min-width: 800px) calc(((100vw - 8px) * {wide_span} / 12 - 24px) * {wide_fraction}), "
+        f"calc(((100vw - 16px) * {compact_span} / 6 - 16px) * {compact_fraction})"
     )
 
 
@@ -102,42 +63,85 @@ def encode_photo(source, name):
         thumbnail.save(ASSETS / f"{name}-{width}.webp", quality=76, method=6, **color)
 
 
-def render_photo(photo, index, seed, previous_compact, previous_wide):
+def render_photo(photo, sizes, eager=False):
     name = photo["name"]
     alt = escape(photo.get("alt", "Tovah"), quote=True)
     small = ASSETS / f"{name}-480.webp"
     large_thumb = ASSETS / f"{name}-960.webp"
     with Image.open(small) as image:
         width, height = image.size
-    compact = place_photo(name, width / height, index, previous_compact, seed, compact=True)
-    wide = place_photo(name, width / height, index, previous_wide, seed, compact=False)
-    sizes = thumbnail_sizes(compact.span, wide.span)
     srcset = f"photos/{small.name} {width}w"
     if large_thumb.exists():
         with Image.open(large_thumb) as image:
             srcset += f", photos/{large_thumb.name} {image.width}w"
-    priority = 'loading="eager" fetchpriority="high"' if index == 0 else 'loading="lazy"'
-    return compact, wide, f"""                <li class="gallery-item"
-                    style="--compact: {compact.area(index + 1)}; --compact-offset: {compact.offset}px;
-                           --wide: {wide.area(index // 2 + 1)}; --wide-offset: {wide.offset}px">
-                    <a href="photos/{name}-large.webp" data-photo="{name}">
-                        <img src="photos/{small.name}" srcset="{srcset}"
-                             sizes="{sizes}"
-                             width="{width}" height="{height}" alt="{alt}" class="gallery-img"
-                             {priority} decoding="async">
-                    </a>
-                </li>"""
+    priority = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    return f"""<a href="photos/{name}-large.webp" data-photo="{name}">
+    <img src="photos/{small.name}" srcset="{srcset}"
+         sizes="{sizes}"
+         width="{width}" height="{height}" alt="{alt}" class="gallery-img"
+         {priority} decoding="async">
+</a>"""
 
 
-def render_gallery(photos, seed):
+def render_cluster(photos, seed, right, first):
+    anchor, *companions = photos
+    rng = layout_random(seed, anchor["name"])
+    with Image.open(ASSETS / f'{anchor["name"]}-480.webp') as image:
+        ratio = image.width / image.height
+    wide_span = 5 if ratio < .6 else rng.choice((5, 6)) if ratio < 1 else rng.choice((6, 7))
+    compact_span = rng.choice((4, 5))
+    lane_wide = min(11 - wide_span, rng.choice((4, 5)))
+    lane_compact = 5 if len(companions) == 2 else min(compact_span, rng.choice((4, 5)))
+
+    left_span = lane_wide if right else wide_span
+    spare = 12 - wide_span - lane_wide
+    left = 1 + rng.randrange(min(1, spare - 1) + 1)
+    right_column = left + left_span + rng.randint(1, min(2, spare - left + 1))
+    anchor_wide, lane_column = (right_column, left) if right else (left, right_column)
+    anchor_compact = 7 - compact_span if right else 1
+    lane_mobile = 1 if right else 7 - lane_compact
+    stagger = rng.randrange(0, 33, 8)
+    side = "right" if right else "left"
+    anchor_photo = render_photo(anchor, thumbnail_sizes(compact_span, wide_span), eager=first)
+    items = []
+    for index, companion in enumerate(companions):
+        photo_rng = layout_random(seed, companion["name"])
+        compact_width = photo_rng.choice((42, 46)) if len(companions) == 2 else photo_rng.choice((72, 82, 92))
+        wide_width = photo_rng.choice((72, 84, 96))
+        sizes = thumbnail_sizes(lane_compact, lane_wide, compact_width / 100, wide_width / 100)
+        side_class = " gallery-companion--offset" if bool(index) != right else ""
+        photo_html = indent(render_photo(companion, sizes), " " * 8)
+        shift = photo_rng.randrange(0, 13, 4)
+        items.append(f"""    <li class="gallery-companion{side_class}"
+        style="--compact-width: {compact_width}%; --wide-width: {wide_width}%; --shift: {shift}px">
+{photo_html}
+    </li>""")
+    cluster_items = "\n".join(items)
+    return f"""<li class="gallery-cluster gallery-cluster--{side}"
+    style="--anchor-compact: {anchor_compact} / span {compact_span}; --anchor-wide: {anchor_wide} / span {wide_span};
+           --lane-compact: {lane_mobile} / span {lane_compact}; --lane-wide: {lane_column} / span {lane_wide};
+           --stagger: {stagger}px">
+    <div class="gallery-anchor">
+{indent(anchor_photo, " " * 8)}
+    </div>
+    <ul class="gallery-companions" role="list">
+{indent(cluster_items, " " * 4)}
+    </ul>
+</li>"""
+
+
+def render_gallery(photos, seed, groups):
     page = PAGE.read_text(encoding="utf-8")
     start = page.index(START) + len(START)
     end = page.index(END, start)
     items = []
-    compact = wide = None
-    for index, photo in enumerate(photos):
-        compact, wide, item = render_photo(photo, index, seed, compact, wide)
-        items.append(item)
+    index = 0
+    start_right = layout_random(seed, "anchor-side").choice((False, True))
+    for cluster, size in enumerate(groups):
+        right = bool(cluster % 2) != start_right
+        item = render_cluster(photos[index:index + size], seed, right, first=index == 0)
+        items.append(indent(item, " " * 16))
+        index += size
     rendered = "\n".join(items)
     PAGE.write_text(f"{page[:start]}\n{rendered}\n{page[end:]}", encoding="utf-8")
 
@@ -151,20 +155,28 @@ def main():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     photos = manifest["photos"]
     seed = manifest.get("seed", "")
+    groups = manifest.get("clusters")
+    save_manifest = groups is None or sum(groups) != len(photos)
+    if save_manifest:
+        groups = group_sizes(photos, seed)
     if args.photo:
         name = re.sub(r"[^a-zA-Z0-9_-]+", "-", args.photo.stem).strip("-_")
         if not name or any(name.casefold() == photo["name"].casefold() for photo in photos):
             parser.error("choose a photo with a unique filename containing letters or numbers")
         encode_photo(args.photo, name)
         photos.append({"name": name, "alt": args.alt})
+        tail = (groups.pop() if groups else 0) + 1
+        groups.extend((2, 2) if tail == 4 else (tail,))
     if args.shuffle:
         seed = secrets.token_hex(8)
         manifest["seed"] = seed
-    if args.photo or args.shuffle:
+        groups = group_sizes(photos, seed)
+    if save_manifest or args.photo or args.shuffle:
         entries = ",\n".join(f"    {json.dumps(photo, ensure_ascii=False)}" for photo in photos)
         seed_line = f'  "seed": {json.dumps(seed)},\n' if "seed" in manifest else ""
-        MANIFEST.write_text(f'{{\n{seed_line}  "photos": [\n{entries}\n  ]\n}}\n', encoding="utf-8")
-    render_gallery(photos, seed)
+        group_line = f'  "clusters": {json.dumps(groups)},\n'
+        MANIFEST.write_text(f'{{\n{seed_line}{group_line}  "photos": [\n{entries}\n  ]\n}}\n', encoding="utf-8")
+    render_gallery(photos, seed, groups)
 
 
 if __name__ == "__main__":
