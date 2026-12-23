@@ -14,14 +14,24 @@ PAGE = ROOT / "gallery.html"
 ASSETS = ROOT / "photos"
 START = "                <!-- gallery photos:start -->"
 END = "                <!-- gallery photos:end -->"
-SIZES = {
-    "single": "(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), "
-    "(min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)",
-    "double": "(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), "
-    "(min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)",
-    "feature": "(min-width: 1112px) 534px, (min-width: 640px) calc((100vw - 44px) / 2), "
-    "calc(100vw - 32px)",
-}
+WIDE_ROWS = (((1, 5), (8, 4)), ((3, 4), (9, 3)), ((1, 3), (5, 3), (10, 3)), ((2, 5), (9, 4)))
+COMPACT_ROWS = (((1, 5),), ((3, 4),), ((1, 3), (5, 2)), ((2, 4),), ((1, 2), (4, 3)), ((1, 5),), ((2, 5),))
+
+
+def grid_slot(rows, index):
+    slots = [(row, column, span) for row, cells in enumerate(rows, 1) for column, span in cells]
+    repeat, slot = divmod(index, len(slots))
+    row, column, span = slots[slot]
+    return f"{row + repeat * len(rows)} / {column} / auto / span {span}", span
+
+
+def thumbnail_sizes(compact_span, wide_span):
+    capped = (1080 + 24) * wide_span // 12 - 24
+    return (
+        f"(min-width: 1112px) {capped}px, "
+        f"(min-width: 800px) calc((100vw - 8px) * {wide_span} / 12 - 24px), "
+        f"calc((100vw - 16px) * {compact_span} / 6 - 16px)"
+    )
 
 
 def encode_photo(source, name):
@@ -42,25 +52,22 @@ def encode_photo(source, name):
         thumbnail.save(ASSETS / f"{name}-{width}.webp", quality=76, method=6, **color)
 
 
-def render_photo(photo, first):
+def render_photo(photo, index):
     name = photo["name"]
     alt = escape(photo.get("alt", "Tovah"), quote=True)
     small = ASSETS / f"{name}-480.webp"
     large_thumb = ASSETS / f"{name}-960.webp"
     with Image.open(small) as image:
         width, height = image.size
-    if photo.get("feature"):
-        layout = "feature-portrait" if height > width else "feature-landscape"
-        sizes = SIZES["feature"]
-    else:
-        layout = photo.get("layout", "wide" if width > height else "tall" if width / height < .8 else "tile")
-        sizes = SIZES["double" if layout == "wide" else "single"]
+    compact, compact_span = grid_slot(COMPACT_ROWS, index)
+    wide, wide_span = grid_slot(WIDE_ROWS, index)
+    sizes = thumbnail_sizes(compact_span, wide_span)
     srcset = f"photos/{small.name} {width}w"
     if large_thumb.exists():
         with Image.open(large_thumb) as image:
             srcset += f", photos/{large_thumb.name} {image.width}w"
-    priority = 'loading="eager" fetchpriority="high"' if first else 'loading="lazy"'
-    return f"""                <li class="gallery-item gallery-item--{layout}">
+    priority = 'loading="eager" fetchpriority="high"' if index == 0 else 'loading="lazy"'
+    return f"""                <li class="gallery-item" style="--compact: {compact}; --wide: {wide}">
                     <a href="photos/{name}-large.webp" data-photo="{name}">
                         <img src="photos/{small.name}" srcset="{srcset}"
                              sizes="{sizes}"
@@ -74,7 +81,7 @@ def render_gallery(photos):
     page = PAGE.read_text(encoding="utf-8")
     start = page.index(START) + len(START)
     end = page.index(END, start)
-    items = "\n".join(render_photo(photo, first=i == 0) for i, photo in enumerate(photos))
+    items = "\n".join(render_photo(photo, index) for index, photo in enumerate(photos))
     PAGE.write_text(f"{page[:start]}\n{items}\n{page[end:]}", encoding="utf-8")
 
 

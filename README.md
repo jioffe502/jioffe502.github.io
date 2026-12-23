@@ -16,10 +16,10 @@ click-through image without EXIF/GPS metadata, and updates the gallery HTML.
 Commit the updated `gallery/gallery.html`, `gallery/photos.json`, and new
 files in `gallery/photos/`. Keep the original photo outside the repository.
 
-To change a photo's alternative text, reorder photos, or change the layout,
-edit `gallery/photos.json` and run `python3 gallery/build_gallery.py` again.
-Photos are sized by aspect ratio by default. Add `"feature": true` for a
-larger spread, or set `"layout"` to `"tile"`, `"tall"`, or `"wide"`.
+To change a photo's alternative text or reorder photos, edit
+`gallery/photos.json` and run `python3 gallery/build_gallery.py` again.
+The generator places the photos in manifest order using a repeating grid of
+offset slots sized for desktop and mobile.
 The deployed site serves the generated files directly; GitHub Pages does not
 need Python or an extra build step.
 ## Analytics
