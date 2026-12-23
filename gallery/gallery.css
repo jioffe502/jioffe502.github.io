@@ -1,6 +1,7 @@
 :root {
     --cream: #e4e4d5;
     --rust: #8c3c23;
+    --warm-brown: #a8684c;
     --golden: #f4c16c;
     --deep-red: #9b3823;
     color: var(--deep-red);
@@ -13,6 +14,8 @@
 
 * { box-sizing: border-box; }
 
+body { margin: 0; }
+
 .gallery-page {
     width: calc(100% - 32px);
     max-width: 1080px;
@@ -20,17 +23,33 @@
 }
 
 .gallery-header {
-    padding: 24px 0 16px;
-    border-bottom: 1px solid #8c3c2350;
+    width: calc(100% * 11 / 12);
+    margin: .5rem auto 0;
 }
 
-.gallery-home {
-    color: var(--rust);
-    font-size: 1.125rem;
+.gallery-header h1 {
+    margin: 0 0 2rem;
+    color: var(--warm-brown);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 2rem;
+    white-space: nowrap;
+}
+
+.gallery-header a {
+    color: inherit;
     text-decoration: none;
+    transition: color 150ms cubic-bezier(.4, 0, .2, 1);
 }
 
-.gallery-home:hover { text-decoration: underline; }
+.gallery-header a:hover { color: var(--golden); }
+
+@media (min-width: 768px) {
+    .gallery-header {
+        width: 60%;
+        margin-top: 5rem;
+    }
+}
 
 .gallery-title {
     margin: 0;
@@ -94,7 +113,7 @@
 }
 
 .gallery-footer {
-    margin: 30px 0 0;
+    margin-block: 30px 0;
     padding: 16px 0 30px;
     border-top: 1px solid #8c3c2350;
     color: var(--rust);
