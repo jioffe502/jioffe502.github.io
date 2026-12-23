@@ -12,16 +12,16 @@ ROOT = Path(__file__).resolve().parent
 MANIFEST = ROOT / "photos.json"
 PAGE = ROOT / "gallery.html"
 ASSETS = ROOT / "photos"
-START = "                <!-- gallery photos:start -->"
-END = "                <!-- gallery photos:end -->"
-SIZES = {
-    "single": "(min-width: 1112px) 170px, (min-width: 1024px) calc((100vw - 92px) / 6), "
-    "(min-width: 640px) calc((100vw - 68px) / 4), calc((100vw - 44px) / 2)",
-    "double": "(min-width: 1112px) 352px, (min-width: 1024px) calc((100vw - 56px) / 3), "
-    "(min-width: 640px) calc((100vw - 44px) / 2), calc(100vw - 32px)",
-    "feature": "(min-width: 1112px) 534px, (min-width: 640px) calc((100vw - 44px) / 2), "
-    "calc(100vw - 32px)",
+START = "            <!-- gallery photos:start -->"
+END = "            <!-- gallery photos:end -->"
+HANGS = {
+    "lead": (12, 5),
+    "opening": (10, 6),
+    "return": (5, 13),
+    "trio": (5, 9, 5),
+    "solo": (14,),
 }
+MOBILE_HANGS = {"opening": (13, 7), "trio": (5, 13, 6)}
 
 
 def encode_photo(source, name):
@@ -42,40 +42,97 @@ def encode_photo(source, name):
         thumbnail.save(ASSETS / f"{name}-{width}.webp", quality=76, method=6, **color)
 
 
-def render_photo(photo, first):
+def render_photo(photo, number, span, mobile_span):
     name = photo["name"]
     alt = escape(photo.get("alt", "Tovah"), quote=True)
+    caption = f'<span class="work-caption">{alt}</span>' if photo.get("alt") not in (None, "", "Tovah") else ""
     small = ASSETS / f"{name}-480.webp"
     large_thumb = ASSETS / f"{name}-960.webp"
     with Image.open(small) as image:
         width, height = image.size
-    if photo.get("feature"):
-        layout = "feature-portrait" if height > width else "feature-landscape"
-        sizes = SIZES["feature"]
-    else:
-        layout = photo.get("layout", "wide" if width > height else "tall" if width / height < .8 else "tile")
-        sizes = SIZES["double" if layout == "wide" else "single"]
+    layout = f' work--{photo["layout"]}' if photo.get("layout") in ("wide", "tall", "tile") else ""
+    sizes = (f"(max-width: 639px) calc((100vw - 40px) * {mobile_span} / 24), "
+             f"(min-width: 1360px) {round(1064 * span / 24)}px, "
+             f"(min-width: 1024px) calc((100vw - 296px) * {span} / 24), "
+             f"calc((100vw - 40px) * {span} / 24)")
     srcset = f"photos/{small.name} {width}w"
     if large_thumb.exists():
         with Image.open(large_thumb) as image:
             srcset += f", photos/{large_thumb.name} {image.width}w"
-    priority = 'loading="eager" fetchpriority="high"' if first else 'loading="lazy"'
-    return f"""                <li class="gallery-item gallery-item--{layout}">
-                    <a href="photos/{name}-large.webp" data-photo="{name}">
-                        <img src="photos/{small.name}" srcset="{srcset}"
-                             sizes="{sizes}"
-                             width="{width}" height="{height}" alt="{alt}" class="gallery-img"
-                             {priority} decoding="async">
-                    </a>
-                </li>"""
+    priority = 'loading="eager" fetchpriority="high"' if number <= 2 else 'loading="lazy"'
+    return f"""                    <li class="work{layout}">
+                        <a href="photos/{name}-large.webp" data-photo="{name}">
+                            <img src="photos/{small.name}" srcset="{srcset}"
+                                 sizes="{sizes}"
+                                 width="{width}" height="{height}" alt="{alt}" class="gallery-img"
+                                 {priority} decoding="async">
+                        </a>
+                        <p class="work-placard"><span class="work-number">{number:02}</span>{caption}</p>
+                    </li>"""
+
+
+def render_bay(photos, number, start):
+    first = start
+    hangs = []
+    sequence = ("lead", "return", "trio") if number % 2 else ("return", "lead", "trio")
+    while photos:
+        if start == 1 and len(photos) >= 2:
+            hang = "opening"
+        elif photos[0].get("feature") or len(photos) == 1 or photos[1].get("feature"):
+            hang = "solo"
+        else:
+            hang = sequence[len(hangs) % len(sequence)]
+            if hang == "trio" and (len(photos) < 3 or photos[2].get("feature")):
+                hang = "lead"
+        spans = HANGS[hang]
+        mobile_spans = MOBILE_HANGS.get(hang, spans)
+        items = "\n".join(render_photo(photo, start + index, span, mobile_span)
+                          for index, (photo, span, mobile_span) in enumerate(zip(photos, spans, mobile_spans)))
+        hangs.append(f'                <ol class="hang hang--{hang}" start="{start}" role="list">\n{items}\n                </ol>')
+        start += len(spans)
+        photos = photos[len(spans):]
+    content = "\n".join(hangs)
+    return f"""            <section class="ramp-bay" id="ramp-{number:02}" aria-labelledby="ramp-label-{number:02}">
+                <header class="ramp-label">
+                    <h2 id="ramp-label-{number:02}">Ramp {number:02}</h2>
+                    <span>{first:02}–{start - 1:02}</span>
+                </header>
+{content}
+            </section>"""
 
 
 def render_gallery(photos):
     page = PAGE.read_text(encoding="utf-8")
     start = page.index(START) + len(START)
     end = page.index(END, start)
-    items = "\n".join(render_photo(photo, first=i == 0) for i, photo in enumerate(photos))
-    PAGE.write_text(f"{page[:start]}\n{items}\n{page[end:]}", encoding="utf-8")
+    bay_count = min(6, len(photos))
+    bays = []
+    links = []
+    offset = 0
+    for index in range(bay_count):
+        width = len(photos) // bay_count + (index < len(photos) % bay_count)
+        number = index + 1
+        bays.append(render_bay(photos[offset:offset + width], number, offset + 1))
+        links.append(f'                    <li><a href="#ramp-{number:02}"><span class="map-track"></span><span>{number:02}</span></a></li>')
+        offset += width
+    content = ""
+    if bays:
+        link_markup = "\n".join(links)
+        bay_markup = "\n".join(bays)
+        content = f"""            <nav class="ramp-map" aria-label="Gallery ramps">
+                <p>Rotunda</p>
+                <ol role="list">
+{link_markup}
+                </ol>
+            </nav>
+{bay_markup}
+"""
+    page = f"{page[:start]}\n{content}{page[end:]}"
+    metadata = f'{len(photos)} {"work" if len(photos) == 1 else "works"}'
+    if bay_count:
+        metadata += " · Ramp 01" + (f" — {bay_count:02}" if bay_count > 1 else "")
+    page = re.sub(r'(<p class="gallery-meta">).*?(</p>)', rf'\g<1>{metadata}\g<2>', page)
+    PAGE.write_text(page, encoding="utf-8")
 
 
 def main():
