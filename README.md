@@ -5,6 +5,13 @@ Welcome to my personal website.
 The gallery is at [jacobioffe.com/tovah](https://www.jacobioffe.com/tovah/),
 and Writings is at [jacobioffe.com/writings](https://www.jacobioffe.com/writings/).
 
+## Updating styles
+
+After adding or changing Tailwind classes or colors, run `sh build-css.sh`
+with Node.js and npm installed, then commit the regenerated
+`static/tailwind.css`. The script pins Tailwind CSS 3.4.17; GitHub Pages
+serves the committed stylesheet without running a build.
+
 ## Adding a gallery photo
 
 Install Pillow once with `python3 -m pip install Pillow` in your Python

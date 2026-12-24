@@ -22,23 +22,9 @@
     <meta name="twitter:title" content="Projects | Jacob Ioffe">
     <meta name="twitter:description" content="Projects by Jacob Ioffe in deep learning, ML systems, healthcare AI, and more.">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'warm-brown': '#a8684c',
-                        'muted-red': '#9e6355',
-                        'deep-red': '#9b3823',
-                        'dark-red': '#8c3c23',
-                        'golden': '#f4c16c',
-                        'bg-cream': '#e4e4d5',
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="/static/tailwind.css">
+    <link rel="stylesheet" href="/static/view-transitions.css">
+    <script src="/static/speculation.js" defer></script>
     <style>
         .project-item {
             cursor: pointer;
@@ -228,7 +214,7 @@
         <!-- Header with home navigation -->
         <div class="md:col-start-1 md:row-start-1 max-w-xs">
             <h1 class="text-2xl text-warm-brown mb-8 whitespace-nowrap">
-                <a href="/" data-goatcounter-click="nav-home-click" data-goatcounter-title="Navigation: Home" class="hover:text-golden transition-colors">/ jacob ioffe 🚠</a><span class="project-breadcrumb"> / <span class="projects-link" id="projects-back">projects</span></span>
+                <a href="/" data-goatcounter-click="nav-home-click" data-goatcounter-title="Navigation: Home" class="hover:text-golden transition-colors" data-site-name>/ jacob ioffe 🚠</a><span class="project-breadcrumb"> / <span class="projects-link" id="projects-back">projects</span></span>
             </h1>
         </div>
 
@@ -457,7 +443,7 @@
 
         <!-- Footer -->
         <div class="md:col-start-1 md:row-start-3 mb-4 mt-8 md:mt-0">
-            <p class="text-sm text-dark-red whitespace-nowrap">
+            <p class="text-sm text-dark-red whitespace-nowrap" data-site-footer>
                 * Its like coffee with a y
             </p>
         </div>

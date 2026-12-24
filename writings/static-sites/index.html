@@ -7,53 +7,18 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
     <link rel="manifest" href="/favicon/site.webmanifest">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="view-transition" content="same-origin">
     <title>The Art of Building Static Sites | Jacob Ioffe</title>
     <link rel="canonical" href="https://www.jacobioffe.com/writings/static-sites/">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'warm-brown': '#a8684c',
-                        'muted-red': '#9e6355',
-                        'deep-red': '#9b3823',
-                        'dark-red': '#8c3c23',
-                        'golden': '#f4c16c',
-                        'bg-cream': '#e4e4d5',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* View Transitions */
-        @view-transition {
-            navigation: auto;
-        }
-        ::view-transition-old(root) {
-            animation: fade-out 0.2s ease-out;
-        }
-        ::view-transition-new(root) {
-            animation: fade-in 0.3s ease-out;
-        }
-        @keyframes fade-out {
-            from { opacity: 1; }
-            to { opacity: 0; }
-        }
-        @keyframes fade-in {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-    </style>
+    <link rel="stylesheet" href="/static/tailwind.css">
+    <link rel="stylesheet" href="/static/view-transitions.css">
+    <script src="/static/speculation.js" defer></script>
 </head>
 <body class="font-sans w-11/12 md:w-3/5 mx-auto my-2 md:my-20 bg-bg-cream">
     <main class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] md:grid-rows-[auto_1fr_auto] gap-8 min-h-[80vh]">
         <!-- Header with home navigation -->
         <div class="md:col-start-1 md:row-start-1 max-w-xs">
             <h1 class="text-2xl text-warm-brown mb-4 whitespace-nowrap">
-                <a href="/" data-goatcounter-click="nav-home-click" data-goatcounter-title="Navigation: Home" class="hover:text-golden transition-colors">/ jacob ioffe 🚠</a> / <a href="/writings/" data-goatcounter-click="nav-writings-click" data-goatcounter-title="Navigation: Writings" class="hover:text-golden transition-colors">writings</a>
+                <a href="/" data-goatcounter-click="nav-home-click" data-goatcounter-title="Navigation: Home" class="hover:text-golden transition-colors" data-site-name>/ jacob ioffe 🚠</a> / <a href="/writings/" data-goatcounter-click="nav-writings-click" data-goatcounter-title="Navigation: Writings" class="hover:text-golden transition-colors" data-site-section>writings</a>
             </h1>
             <p class="text-sm text-muted-red mb-8">April 6, 2025</p>
         </div>
@@ -80,7 +45,7 @@
 
         <!-- Footer -->
         <div class="md:col-start-1 md:row-start-3 mb-4 mt-8 md:mt-0">
-            <p class="text-sm text-dark-red whitespace-nowrap">
+            <p class="text-sm text-dark-red whitespace-nowrap" data-site-footer>
                 * Its like coffee with a y
             </p>
         </div>
