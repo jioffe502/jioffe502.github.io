@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jioffe502.github.io/sitemap.xml
+Sitemap: https://www.jacobioffe.com/sitemap.xml
