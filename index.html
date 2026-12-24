@@ -63,12 +63,63 @@
             }
         }
     </script>
+    <style>
+        .home-layout {
+            display: grid;
+            grid-template-rows: auto auto 1fr;
+            gap: 2rem;
+            width: 91.666667%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin-inline: auto;
+            padding-block: .5rem 1rem;
+            overflow-wrap: anywhere;
+        }
+
+        .home-footnote {
+            align-self: end;
+        }
+
+        .home-bio {
+            font-size: 1.125rem;
+            line-height: 1.75rem;
+        }
+
+        @media (min-width: 36rem) and (min-aspect-ratio: 4/3) {
+            .home-layout {
+                grid-template: auto 1fr auto / repeat(2, minmax(0, 1fr));
+                gap: .5rem 0;
+                width: 83.6%;
+                padding-block: max(1rem, 4dvh) clamp(1rem, 18dvh - 4rem, 11dvh);
+            }
+
+            .home-bio {
+                grid-area: 1 / 2 / -1;
+                display: grid;
+                grid-template-rows: minmax(0, 7fr) auto minmax(0, 3fr);
+                width: min(100%, max(88%, 17rem));
+                font-size: clamp(1rem, 3.8dvh, 1.125rem);
+                line-height: clamp(1.25rem, 5dvh, 1.75rem);
+            }
+
+            .home-bio > div {
+                grid-row: 2;
+            }
+
+            .home-bio p:not(:last-child) {
+                margin-bottom: clamp(.5rem, 3dvh - .5rem, 1rem);
+            }
+
+            .home-footnote {
+                grid-area: 3 / 1;
+            }
+        }
+    </style>
 </head>
-<body class="font-sans w-11/12 md:w-3/5 mx-auto my-2 md:my-20 bg-bg-cream">
-    <main class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] md:grid-rows-[auto_1fr_auto] gap-8 min-h-[80vh]">
-        <!-- LEFT COLUMN (stacks on mobile, offset on desktop) -->
-        <div class="md:col-start-1 md:row-start-1 md:sticky md:top-8 max-w-xs">
-            <h1 class="text-2xl text-warm-brown mb-8 whitespace-nowrap">
+<body class="font-sans bg-bg-cream">
+    <main class="home-layout">
+        <div class="max-w-xs">
+            <h1 class="text-2xl text-warm-brown mb-8">
                 jacob ioffe 🚠
             </h1>
 
@@ -106,22 +157,22 @@
             </ul>
         </div>
 
-        <!-- RIGHT COLUMN (full width on mobile, offset on desktop) -->
-        <div class="md:col-start-3 md:row-start-2 md:mt-42 text-deep-red text-lg max-w-prose">
-            <p class="mb-4">
-                I'm a software engineer at NVIDIA building GPU-accelerated document extraction and retrieval for LLM applications.            
-            </p>
-            <p class="mb-4">
-                I studied at Cornell Tech with a focus on machine learning and neuroscience. I'm passionate about using computation to interpret health data and augment scientific intelligence and decision-making.
-            </p>
-            <p>
-                When I'm not coding, you can find me <a href="gallery/gallery.html" data-goatcounter-click="bio-gallery-click" data-goatcounter-title="Bio: Gallery" class="underline hover:text-golden transition-colors">taking photos of my dog</a>, exercising, or sitting about in New York City.
-            </p>
+        <div class="home-bio text-deep-red max-w-prose">
+            <div>
+                <p class="mb-4">
+                    I'm an engineer at Reflection AI building open source frontier models.
+                </p>
+                <p class="mb-4">
+                    Before I worked at Nvidia on Nemotron and studied at Cornell Tech with a focus on ml systems and neuroscience.
+                </p>
+                <p>
+                    When I'm not thinking about code, you can find me <a href="gallery/gallery.html" data-goatcounter-click="bio-gallery-click" data-goatcounter-title="Bio: Gallery" class="underline hover:text-golden transition-colors">taking photos of my dog</a>, exercising, or sitting about in New York City.
+                </p>
+            </div>
         </div>
 
-        <!-- Footer (flows naturally on mobile, positioned on desktop) -->
-        <div class="md:col-start-1 md:row-start-3 mb-4 mt-8 md:mt-0">
-            <p class="text-sm text-dark-red whitespace-nowrap">
+        <div class="home-footnote">
+            <p class="text-sm text-dark-red">
                 * Its like coffee with a y
             </p>
         </div>
