@@ -114,6 +114,19 @@
                 grid-area: 3 / 1;
             }
         }
+
+        @media (min-width: 64rem) and (min-aspect-ratio: 4/3) {
+            .home-layout {
+                grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+                column-gap: 2rem;
+                width: 60%;
+            }
+
+            .home-bio {
+                grid-column: 3;
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body class="font-sans bg-bg-cream">
