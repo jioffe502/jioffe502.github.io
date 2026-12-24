@@ -1,0 +1,31 @@
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    [data-site-name] {
+        view-transition-name: site-name;
+    }
+
+    [data-site-section] {
+        view-transition-name: site-section;
+    }
+
+    [data-site-footer] {
+        view-transition-name: site-footer;
+    }
+
+    ::view-transition-group(*) {
+        animation-duration: 140ms;
+        animation-timing-function: ease-out;
+    }
+
+    ::view-transition-old(site-section) {
+        animation: none;
+        opacity: 0;
+    }
+
+    ::view-transition-new(site-section) {
+        animation: none;
+    }
+}
