@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-        <loc>https://jioffe502.github.io/</loc>
+        <loc>https://www.jacobioffe.com/</loc>
+    </url>
+    <url>
+        <loc>https://www.jacobioffe.com/tovah/</loc>
+    </url>
+    <url>
+        <loc>https://www.jacobioffe.com/writings/</loc>
+    </url>
+    <url>
+        <loc>https://www.jacobioffe.com/writings/static-sites/</loc>
+    </url>
+    <url>
+        <loc>https://www.jacobioffe.com/writings/things-i-love/</loc>
     </url>
 </urlset>

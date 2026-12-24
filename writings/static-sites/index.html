@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/favicon/site.webmanifest">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="view-transition" content="same-origin">
+    <title>The Art of Building Static Sites | Jacob Ioffe</title>
+    <link rel="canonical" href="https://www.jacobioffe.com/writings/static-sites/">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-brown': '#a8684c',
+                        'muted-red': '#9e6355',
+                        'deep-red': '#9b3823',
+                        'dark-red': '#8c3c23',
+                        'golden': '#f4c16c',
+                        'bg-cream': '#e4e4d5',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* View Transitions */
+        @view-transition {
+            navigation: auto;
+        }
+        ::view-transition-old(root) {
+            animation: fade-out 0.2s ease-out;
+        }
+        ::view-transition-new(root) {
+            animation: fade-in 0.3s ease-out;
+        }
+        @keyframes fade-out {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="font-sans w-11/12 md:w-3/5 mx-auto my-2 md:my-20 bg-bg-cream">
+    <main class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] md:grid-rows-[auto_1fr_auto] gap-8 min-h-[80vh]">
+        <!-- Header with home navigation -->
+        <div class="md:col-start-1 md:row-start-1 max-w-xs">
+            <h1 class="text-2xl text-warm-brown mb-4 whitespace-nowrap">
+                <a href="/" data-goatcounter-click="nav-home-click" data-goatcounter-title="Navigation: Home" class="hover:text-golden transition-colors">/ jacob ioffe 🚠</a> / <a href="/writings/" data-goatcounter-click="nav-writings-click" data-goatcounter-title="Navigation: Writings" class="hover:text-golden transition-colors">writings</a>
+            </h1>
+            <p class="text-sm text-muted-red mb-8">April 6, 2025</p>
+        </div>
+        
+        <!-- Post title - left column -->
+        <div class="md:col-start-1 md:row-start-2 max-w-xs">
+            <h2 class="text-xl font-bold text-deep-red">The Art of Building Static Sites</h2>
+        </div>
+
+        <!-- Blog Content (full width on mobile, offset on desktop) -->
+        <article class="md:col-start-3 md:row-start-1 md:row-span-2 text-deep-red text-lg max-w-prose md:mt-32">
+            <p class="mb-6">
+                Modern web development has evolved into an overwhelming chain of interconnected services, frameworks, and configurations. While this sophistication enables powerful applications with fast iteration and rich UX, the reality is that even simple projects now require orchestrating numerous components each with its own learning curve or documentation set to read and manage.
+            </p>
+            
+            <p class="mb-6">
+                Yet there's an elegant simplicity in static websites that continues to captivate. This site draws inspiration from the meticulous symmetry and secondary colors of Wes Anderson's "The Grand Budapest Hotel," the layouts of Jen Simmons, and the designs and teachings of Ludwig Schubert. It also respects the <a href="http://motherfuckingwebsite.com" data-goatcounter-click="outbound-motherfuckingwebsite" data-goatcounter-title="Outbound: Motherfucking Website" class="text-warm-brown hover:text-deep-red transition-colors">motherfuckingwebsite.com</a>, which calls out web bloat and over-design.
+            </p>
+            
+            <p class="mb-6">
+                In embracing a static approach, we return to the web's fundamental purpose: sharing content and ideas through accessible design. While modern web applications serve their purpose, there's something beautiful about a website that loads instantly, works everywhere, and focuses purely on its message.
+            </p>
+        </article>
+
+        <!-- Footer -->
+        <div class="md:col-start-1 md:row-start-3 mb-4 mt-8 md:mt-0">
+            <p class="text-sm text-dark-red whitespace-nowrap">
+                * Its like coffee with a y
+            </p>
+        </div>
+    </main>
+    <!-- GoatCounter analytics -->
+    <script data-goatcounter="https://ioffe.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html> 

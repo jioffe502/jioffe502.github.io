@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png?v=2">
+    <link rel="manifest" href="/favicon/site.webmanifest?v=2">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="view-transition" content="same-origin">
+    <title>Writings | Jacob Ioffe</title>
+    <meta name="description" content="Writings by Jacob Ioffe, an engineer at Reflection AI building open source frontier models. Previously at NVIDIA (Nemotron); studied at Cornell Tech.">
+    <link rel="canonical" href="https://www.jacobioffe.com/writings/">
+    
+    <meta property="og:title" content="Writings | Jacob Ioffe">
+    <meta property="og:description" content="Writings by Jacob Ioffe, an engineer at Reflection AI building open source frontier models. Previously at NVIDIA (Nemotron); studied at Cornell Tech.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.jacobioffe.com/writings/">
+    
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@ioffejacob">
+    <meta name="twitter:title" content="Writings | Jacob Ioffe">
+    <meta name="twitter:description" content="Writings by Jacob Ioffe, an engineer at Reflection AI building open source frontier models. Previously at NVIDIA (Nemotron); studied at Cornell Tech.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-brown': '#a8684c',
+                        'muted-red': '#9e6355',
+                        'deep-red': '#9b3823',
+                        'dark-red': '#8c3c23',
+                        'golden': '#f4c16c',
+                        'bg-cream': '#e4e4d5',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scrollbar-gutter: stable; }
+
+        /* View Transitions */
+        @view-transition {
+            navigation: auto;
+        }
+        ::view-transition-old(root) {
+            animation: fade-out 0.2s ease-out;
+        }
+        ::view-transition-new(root) {
+            animation: fade-in 0.3s ease-out;
+        }
+        @keyframes fade-out {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="font-sans w-11/12 md:w-3/5 mx-auto my-2 md:my-20 bg-bg-cream">
+    <main class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] md:grid-rows-[auto_1fr_auto] gap-8 min-h-[80vh]">
+        <!-- Header with home navigation -->
+        <div class="md:col-start-1 md:row-start-1 max-w-xs">
+            <h1 class="text-2xl text-warm-brown mb-8 whitespace-nowrap">
+                <a href="/" data-goatcounter-click="nav-home-click" data-goatcounter-title="Navigation: Home" class="hover:text-golden transition-colors">/ jacob ioffe 🚠</a>
+            </h1>
+        </div>
+
+        <!-- Blog Posts Container -->
+        <div class="md:col-start-1 md:row-start-2 max-w-xs">
+            <ul class="list-none p-0">
+                <li class="font-bold my-6">
+                    <a href="/writings/static-sites/"
+                       data-goatcounter-click="article-static-sites-click" data-goatcounter-title="Article click: The Art of Building Static Sites"
+                       class="text-xl font-bold p-1 text-deep-red hover:text-golden hover:scale-105 hover:-rotate-2 transition-all duration-300 ease-in-out inline-block">
+                        The Art of Building Static Sites
+                    </a>
+                    <p class="text-sm text-muted-red mt-1">April 6, 2025</p>
+                </li>
+                <li class="font-bold my-6">
+                    <a href="/writings/things-i-love/"
+                       data-goatcounter-click="article-things-i-love-click" data-goatcounter-title="Article click: Things I love"
+                       class="text-xl font-bold p-1 text-deep-red hover:text-golden hover:scale-105 hover:-rotate-2 transition-all duration-300 ease-in-out inline-block">
+                        Things I love
+                    </a>
+                </li>
+                <!-- <li class="font-bold my-6">
+                    <a href="./posts/second-post.html" 
+                       class="text-xl font-bold p-1 text-deep-red hover:text-golden hover:scale-105 hover:-rotate-2 transition-all duration-300 ease-in-out inline-block">
+                        Thoughts on Modern Web Design
+                    </a>
+                    <p class="text-sm text-muted-red mt-1">June 10, 2024</p>
+                </li>
+                <li class="font-bold my-6">
+                    <a href="./posts/third-post.html" 
+                       class="text-xl font-bold p-1 text-deep-red hover:text-golden hover:scale-105 hover:-rotate-2 transition-all duration-300 ease-in-out inline-block">
+                        The Future of AI in Healthcare
+                    </a>
+                    <p class="text-sm text-muted-red mt-1">June 5, 2024</p>
+                </li> -->
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div class="md:col-start-1 md:row-start-3 mb-4 mt-8 md:mt-0">
+            <p class="text-sm text-dark-red whitespace-nowrap">
+                * Its like coffee with a y
+            </p>
+        </div>
+    </main>
+    <!-- GoatCounter analytics -->
+    <script data-goatcounter="https://ioffe.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html> 

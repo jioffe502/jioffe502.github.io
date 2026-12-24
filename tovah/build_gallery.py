@@ -14,7 +14,7 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent
 MANIFEST = ROOT / "photos.json"
-PAGE = ROOT / "gallery.html"
+PAGE = ROOT / "index.html"
 ASSETS = ROOT / "photos"
 START = "                <!-- gallery photos:start -->"
 END = "                <!-- gallery photos:end -->"
